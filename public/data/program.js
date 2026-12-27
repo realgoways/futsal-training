@@ -46,22 +46,26 @@ const months = [
         "advancedVideo": ["https://www.youtube.com/shorts/Pn3kQXw8qug", "", ""]
       },
       {
-        "title": "V컷 드리블",
+        "title": "V자 드리블",
         "basic": [
           {
-            "description": "",
-            "point": ""
+            "description": "1. 앞발바닥으로 끌어당기고 인사이드로 막습니다.\n2. 디딤발을 점프하면서 해봅니다. 당길때도 뛰고 막고나서 잡을때도 뜁니다.",
+            "point": "힘은 디딤발, 터치는 가볍게!"
+          },
+          {
+            "description": "1. 바깥 V자 드리블(양발 사용)\n2. 안쪽 V자 드리블(한발 사용)\n3. 비하인드 V자 드리블(비하인드는 한발, 그 다음엔 양발)",
+            "point": "3단계 어려워도 포기하지 말고 끝까지 해보기!"
           }
         ],
         "advanced": [
           {
-            "description": "",
+            "description": "8자 드리블 = 롤링 + V드래그",
             "point": ""
           }
         ],
         "mission": "앞이 막히면 공을 당겨 방향을 바꿔보세요.",
-        "basicVideo": ["", "", ""],
-        "advancedVideo": ["", "", ""]
+        "basicVideo": ["https://www.youtube.com/shorts/4JCEv_ON7k4", "https://www.youtube.com/shorts/ii7DQyxZ6kQ", ""],
+        "advancedVideo": ["https://www.youtube.com/shorts/ZNhAn0s6whc", "", ""]
       },
       {
         "title": "팬텀 드리블",
@@ -112,17 +116,21 @@ const months = [
           {
             "description": "1. 공을 잡고 인사이드 패스\n2. 공을 옆으로 밀고 인사이드 패스\n3. 공을 앞으로 밀고 인사이드 패스\n4. 공을 뒤로 당기고 인사이드 패스\n5. 공을 옆으로 발바닥으로 굴리고 패스\n6. 논스톱 인사이드 패스",
             "point": "공 받을때 발바닥으로 컨트롤하기"
+          },
+          {
+            "description": "공을 보내놓고나서 따라간다는 느낌으로 해보기",
+            "point": ""
           }
         ],
         "advanced": [
           {
-            "description": "",
-            "point": ""
+            "description": "2인 1조\n1. 사이드 피칭 후 인사이드 패스 한번\n2.뒤로 빽스텝 후 나오면서 발바닥 컨트롤",
+            "point": "논스톱 패스는 발목고정이 가장 중요! 컨트롤 시 살짝 점프 후 착지하면서 잡으면 스피드 향상"
           }
         ],
         "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
-        "basicVideo": ["https://www.instagram.com/reels/DPv0prlkn7V/", "", ""],
-        "advancedVideo": ["", "", ""]
+        "basicVideo": ["https://www.instagram.com/reels/DPv0prlkn7V/", "https://www.youtube.com/shorts/ONiI4OIyAZM", "https://www.youtube.com/shorts/o9U9Fqw2ArM"],
+        "advancedVideo": ["https://www.youtube.com/shorts/Rviu92N97yY", "", ""]
       },
       {
         "title": "인사이드, 아웃사이드 컨트롤",
@@ -147,7 +155,7 @@ const months = [
         "basic": [
           {
             "description": "1.패스 후 접근하여 논스톱 패스 한번\n2.사이드 스텝 후 논스톱 패스 한번 하고 뒤로 무르기\n3.몸을 열어서 반대편 사람에게 논스톱 패스",
-            "point": "계속 움직이는 훈련이라 패스 자세가 무너지지 않는게 중요."
+            "point": "계속 움직이는 훈련이라 패스 자세가 무너지지 않는게 중요"
           }
         ],
         "advanced": [
@@ -164,19 +172,23 @@ const months = [
         "title": "로빙 패스 & 공중볼 컨트롤",
         "basic": [
           {
-            "description": "로빙 패스",
+            "description": "로빙 패스\n1. 발을 공 밑에 깊숙이 넣기\n2. 발등에 공이 넓게 닿는 느낌\n3.발을 쭉 들어올리기",
+            "point": "세게 차지 말고 들어올리기"
+          },
+          {
+            "description": "공중볼 컨트롤\n무릎을 높이 올리지 말고 낙하 지점 찾아서 발 대주기",
             "point": ""
           }
         ],
         "advanced": [
           {
-            "description": "",
+            "description": "1. 발바닥으로 잡을 때 - 짓누르지 않고 발 대주기\n2. 인사이드로 잡을 때 - 발이 앞으로 마중나와서 잡기\n3. 발등으로 잡을 때 - 좀 더 밑에서 잡아야 하고 발등이 아닌 엄지 발가락에 닿게+닿는 순간 툭 떨어뜨린다는 느낌으로 해보기",
             "point": ""
           }
         ],
         "mission": "튀어 오는 공은 먼저 발 가까이 멈춰보세요.",
-        "basicVideo": ["https://www.instagram.com/reels/DX9AHgiJPQl/", "", ""],
-        "advancedVideo": ["", "", ""]
+        "basicVideo": ["https://www.instagram.com/reels/DX9AHgiJPQl/", "https://www.youtube.com/shorts/sf6fXUKhLkQ", ""],
+        "advancedVideo": ["https://www.youtube.com/shorts/2LYpAQDnYpw", "", ""]
       }
     ]
   }
