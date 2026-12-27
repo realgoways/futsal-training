@@ -202,13 +202,17 @@ const months = [
         ],
         "advanced": [
           {
+            "description": "스윙을 공 바로 뒤에서 시작하세요. 앞으로 들어올리는게 잘 되면 옆으로도 도전",
+            "point": ""
+          },
+          {
             "description": "1. 발바닥으로 잡을 때 - 짓누르지 않고 발 대주기\n2. 인사이드로 잡을 때 - 발이 앞으로 마중나와서 잡기\n3. 발등으로 잡을 때 - 좀 더 밑에서 잡아야 하고 발등이 아닌 엄지 발가락에 닿게+닿는 순간 툭 떨어뜨린다는 느낌으로 해보기",
             "point": ""
           }
         ],
         "mission": "튀어 오는 공은 먼저 발 가까이 멈춰보세요.",
         "basicVideo": ["https://www.instagram.com/reels/DX9AHgiJPQl/", "https://www.youtube.com/shorts/sf6fXUKhLkQ", ""],
-        "advancedVideo": ["https://www.youtube.com/shorts/2LYpAQDnYpw", "", ""]
+        "advancedVideo": ["https://www.youtube.com/shorts/mr-kxRF4Ry0", "https://www.youtube.com/shorts/2LYpAQDnYpw", ""]
       }
     ]
   }
