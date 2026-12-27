@@ -1,130 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>Futsal Training</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #f4f6f8;
-      font-family: -apple-system, sans-serif;
-      color: #182b25;
-    }
-
-    header {
-      background: #123d32;
-      color: white;
-      padding: 32px 24px;
-    }
-
-    header h1 {
-      font-size: 26px;
-      margin: 0;
-    }
-
-    header p {
-      color: #9de9b6;
-      margin-bottom: 0;
-    }
-
-    main {
-      max-width: 720px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    section {
-      background: white;
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    h2 {
-      margin-top: 0;
-      font-size: 20px;
-    }
-
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .time {
-      color: #087f52;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-
-    .total {
-      margin-top: 20px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #e7f8ee;
-      text-align: center;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>풋살 훈련 프로그램</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="data/program.js"></script>
+<script defer src="js/app.js"></script>
 </head>
-
 <body>
-  <header>
-    <h1>⚽ FUTSAL TRAINING</h1>
-    <p>Weekly Training Program</p>
-  </header>
-
-  <main>
-    <section>
-      <h2>2027년 1월 1주차</h2>
-      <p>패스와 움직임 기본기</p>
-
-      <div class="item">
-        <span>웜업 및 스트레칭</span>
-        <span class="time">10분</span>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="36" height="40" viewBox="0 0 36 40" aria-hidden="true"><path fill="#008558" d="M1 3L18 0l17 3v17Q34 32 18 40 2 32 1 20Z"/><path stroke="white" stroke-width="2" fill="none" d="M8 10h20v13L18 31 8 23ZM8 18h20M14 10v4h8v-4"/><circle cx="18" cy="21" r="4" fill="#baff60"/></svg>FUTSAL TRAINING</div>
+  <button id="share"><svg viewBox="0 0 24 24"><path d="m9 10 6-4M9 14l6 4"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>공유하기</button>
+</div></header>
+<main class="wrap">
+  <div class="bar month"><h1 id="date"></h1><div class="controls"><button id="prev" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button id="next" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <section class="hero"><strong>이달의 훈련 테마</strong><h2 id="theme"></h2><p id="goal"></p></section>
+  <nav aria-label="주차 선택"></nav>
+  <section class="plan">
+    <div class="bar heading">
+      <h2 id="title"></h2>
+      <div class="bulk">
+        <span id="time"></span>
+        <button id="toggle-all" aria-controls="list" aria-label="전체 펼치기" title="전체 펼치기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 6 6 6-6M6 13l6 6 6-6"/></svg>
+        </button>
       </div>
-
-      <div class="item">
-        <span>볼 마스터리·스텝 기본기</span>
-        <span class="time">20분</span>
-      </div>
-
-      <div class="item">
-        <span>패스 &amp; 무빙</span>
-        <span class="time">20분</span>
-      </div>
-
-      <div class="item">
-        <span>2:1 공격 훈련</span>
-        <span class="time">20분</span>
-      </div>
-
-      <div class="item">
-        <span>슈팅 훈련</span>
-        <span class="time">15분</span>
-      </div>
-
-      <div class="item">
-        <span>미니게임</span>
-        <span class="time">30분</span>
-      </div>
-
-      <div class="item">
-        <span>쿨다운</span>
-        <span class="time">5분</span>
-      </div>
-
-      <div class="total">
-        총 훈련 시간 120분
-      </div>
-    </section>
-  </main>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<div role="status" hidden></div>
 </body>
 </html>

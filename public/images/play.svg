@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230">
+<defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" opacity=".16"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#c0ff64"/></marker>
+</defs>
+<path fill="url(#grid)" d="M0 0h500v230H0z"/>
+<g transform="rotate(-23 270 115)" stroke="#8ddec0" stroke-opacity=".42" stroke-width="2" fill="none">
+<rect x="32" y="-40" width="425" height="310" rx="4"/><path d="M230-40v310M457 34a66 66 0 0 0-66 66v30a66 66 0 0 0 66 66M457 92h14v46h-14"/><circle cx="230" cy="115" r="52"/><circle cx="230" cy="115" r="3" fill="#8ddec0"/>
+</g>
+<g fill="none" stroke="#c0ff64" stroke-width="2.5" marker-end="url(#arrow)">
+<path stroke-dasharray="7 6" d="M118 167 198 70"/><path d="M235 61Q305 58 332 125"/><path stroke-dasharray="7 6" d="M357 128 406 47"/>
+</g>
+<g fill="#baff5e" stroke="#173f32" stroke-width="4"><circle cx="105" cy="183" r="15"/><circle cx="215" cy="53" r="15"/><circle cx="345" cy="149" r="15"/></g>
+<g stroke="white" stroke-width="5" stroke-linecap="round"><path d="m214 155 17 17m0-17-17 17M337 42l17 17m0-17-17 17M122 48l17 17m0-17-17 17"/></g>
+</svg>
