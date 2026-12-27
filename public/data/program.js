@@ -71,37 +71,45 @@ const months = [
         "title": "팬텀 드리블",
         "basic": [
           {
-            "description": "",
+            "description": "1. 제자리에서 하기\n2. 볼을 끌고 스텝까지 옮기기\n3. 연속으로 해보기(8자 드리블)",
+            "point": "너무 공만 보지 말고 3미터 앞을 보면서 해보기"
+          },
+          {
+            "description": "1. 공을 치고 나가지 않기\n2. 발로만 하지 말고 몸을 쓰자\n3. 각도는 수비 발에 걸리지 않게 직각으로 빼기",
             "point": ""
           }
         ],
         "advanced": [
           {
-            "description": "",
+            "description": "지그재그 콘 놓고 연속해서 해보기",
             "point": ""
+          },
+          {
+            "description": "뒤로 당긴 다음 앞으로 가는거 연습",
+            "point": "뒤로 당기고 전진 못하면 나만 힘들다!"
           }
         ],
         "mission": "한 발로 끌고 다른 발로 밀어보세요.",
-        "basicVideo": ["", "", ""],
-        "advancedVideo": ["", "", ""]
+        "basicVideo": ["https://www.youtube.com/shorts/J8bmv_EMuoE", "https://www.youtube.com/shorts/HqQ3QuM0ks8", ""],
+        "advancedVideo": ["https://www.youtube.com/shorts/THBe5n5LKe8", "https://www.youtube.com/shorts/-qrEuCYBDa0", "https://www.youtube.com/shorts/8KtM9olK_ZI"]
       },
       {
         "title": "드리블 심화",
         "basic": [
           {
-            "description": "",
+            "description": "지금까지 배운 드리블 및 스텝 훈련 반복 연습",
             "point": ""
           }
         ],
         "advanced": [
           {
-            "description": "",
+            "description": "팬텀+롤링",
             "point": ""
           }
         ],
         "mission": "상대가 막은 쪽을 보고 배운 동작 하나로 빠져나가세요.",
         "basicVideo": ["", "", ""],
-        "advancedVideo": ["", "", ""]
+        "advancedVideo": ["https://www.youtube.com/shorts/WU3gOrXUwcw", "", ""]
       }
     ]
   },
@@ -128,7 +136,7 @@ const months = [
             "point": "논스톱 패스는 발목고정이 가장 중요! 컨트롤 시 살짝 점프 후 착지하면서 잡으면 스피드 향상"
           }
         ],
-        "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
+        "mission": "공을 발바닥으로 옮겨 패스할 길을 만드세요.",
         "basicVideo": ["https://www.instagram.com/reels/DPv0prlkn7V/", "https://www.youtube.com/shorts/ONiI4OIyAZM", "https://www.youtube.com/shorts/o9U9Fqw2ArM"],
         "advancedVideo": ["https://www.youtube.com/shorts/Rviu92N97yY", "", ""]
       },
@@ -146,7 +154,7 @@ const months = [
             "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
           }
         ],
-        "mission": "공을 발바닥으로 옮겨 패스할 길을 만드세요.",
+        "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
         "basicVideo": ["", "", ""],
         "advancedVideo": ["https://www.instagram.com/reels/DVkVzUigYPJ/", "", ""]
       },

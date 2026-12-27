@@ -3,23 +3,6 @@ const link = (month, week) => '#' + month.date + '/' + (week + 1);
 
 const list = get('#list');
 
-const toggleAll = get('#toggle-all');
-
-function syncToggle() {
-  const expanded = !list.querySelector('details:not([open])');
-  const label = expanded ? '전체 닫기' : '전체 펼치기';
-  toggleAll.title = label;
-  toggleAll.setAttribute('aria-label', label);
-  toggleAll.setAttribute('aria-expanded', String(expanded));
-}
-
-toggleAll.onclick = () => {
-  const open = !!list.querySelector('details:not([open])');
-  for (const item of list.querySelectorAll('details')) item.open = open;
-  syncToggle();
-};
-list.addEventListener('toggle', syncToggle, true);
-
 function videoUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
   let url;
@@ -70,15 +53,16 @@ function render() {
   const rows = session(week);
   const total = rows.reduce((sum,row)=>sum+row[1],0);
   get('#time').innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>총 ${total}분`;
-  const firstDrill = rows.findIndex(row => row[2]?.length);
   list.innerHTML = rows.map(([name,min,description,video],i) => {
     const heading = `<b>${String(i+1).padStart(2,'0')}</b><span class="drill-name">${name}${videoLinks(video,name)}</span><span class="minutes">${min}분</span>`;
-    if (!description?.length) return `<div class="fixed-row">${heading}</div>`;
-    return `<details ${i===firstDrill?'open':''}><summary>${heading}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="steps">
-      ${description.map(([label,text]) => `<p>${label ? `<strong>${label}</strong>` : ''}${text}</p>`).join('')}
-    </div></details>`;
+    const steps = description?.map(([label,text]) =>
+      `<p>${label ? `<strong>${label}</strong>` : ''}${text}</p>`
+    ).join('');
+    return `<section class="drill">
+      <h3 class="drill-heading">${heading}</h3>
+      ${steps ? `<div class="steps">${steps}</div>` : ''}
+    </section>`;
   }).join('');
-  syncToggle();
   get('#share').onclick = () => share(new URL(link(month,current),location.href).href);
 }
 
