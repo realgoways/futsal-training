@@ -37,13 +37,17 @@ const months = [
         ],
         "advanced": [
           {
+            "description": "인 하고 바닥에 발 짚지 말고 아웃 드리블 이어서 해보기, 잘 되면 상체까지 같이 쓰기",
+            "point": "아웃 드리블 할 때 차지 말고 추진력으로 쭉 밀고 나가기"
+          },
+          {
             "description": "1. 아웃사이드 드리블 후 발바닥으로 공 세우기\n2. 양발 한 번씩 논스톱 패스\n3. 패스해 준 사람이 드리블로 반복 진행",
             "point": "아웃사이드 드리블 시 치고 나가는게 아닌 몸과 함께 밀고 나가며 공을 세운 후 디딤발을 넓게 둬야 다음 동작이 편함"
           }
         ],
         "mission": "한 발의 안쪽과 바깥쪽을 이어서 써보세요.",
         "basicVideo": ["https://www.youtube.com/shorts/tTa9zImaqk4", "", ""],
-        "advancedVideo": ["https://www.youtube.com/shorts/Pn3kQXw8qug", "", ""]
+        "advancedVideo": ["https://www.youtube.com/shorts/waqSB_wKZu0", "https://www.youtube.com/shorts/Pn3kQXw8qug"]
       },
       {
         "title": "V자 드리블",
@@ -61,11 +65,15 @@ const months = [
           {
             "description": "8자 드리블 = 롤링 + V드래그",
             "point": ""
+          },
+          {
+            "description": "V드래그 + 한발 마르세유턴 + 비하인드 V드래그",
+            "point": ""
           }
         ],
         "mission": "앞이 막히면 공을 당겨 방향을 바꿔보세요.",
         "basicVideo": ["https://www.youtube.com/shorts/4JCEv_ON7k4", "https://www.youtube.com/shorts/ii7DQyxZ6kQ", ""],
-        "advancedVideo": ["https://www.youtube.com/shorts/ZNhAn0s6whc", "", ""]
+        "advancedVideo": ["https://www.youtube.com/shorts/ZNhAn0s6whc", "https://www.youtube.com/shorts/jGxG9N5o33I", ""]
       },
       {
         "title": "팬텀 드리블",
@@ -103,13 +111,17 @@ const months = [
         ],
         "advanced": [
           {
-            "description": "팬텀+롤링",
+            "description": "팬텀 + 롤링",
+            "point": ""
+          },
+          {
+            "description": "V자 드래그 + 인사이드 턴 + 슈팅페인팅",
             "point": ""
           }
         ],
         "mission": "상대가 막은 쪽을 보고 배운 동작 하나로 빠져나가세요.",
         "basicVideo": ["", "", ""],
-        "advancedVideo": ["https://www.youtube.com/shorts/WU3gOrXUwcw", "", ""]
+        "advancedVideo": ["https://www.youtube.com/shorts/WU3gOrXUwcw", "https://www.youtube.com/shorts/Kbr8djWJsZo", ""]
       }
     ]
   },
