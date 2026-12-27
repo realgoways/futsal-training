@@ -65,7 +65,7 @@ function render() {
   get('nav').innerHTML = month.weeks.map((_,i) =>
     `<a href="${link(month,i)}" ${i===current?'aria-current="page"':''}>${i+1}주차<small>${Number(mm)}/${sunday(i)}(일)</small></a>`).join('');
   get('#title').textContent = week[0];
-  document.title = get('#date').textContent+' '+sunday(current)+'일(일) '+(current+1)+'주차 · '+week[0];
+  document.title = 'DEOKSO ' + get('#date').textContent+' '+sunday(current)+'일(일) '+(current+1)+'주차 · '+week[0];
   const rows = session(week);
   const total = rows.reduce((sum,row)=>sum+row[1],0);
   get('#time').innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>총 ${total}분`;
