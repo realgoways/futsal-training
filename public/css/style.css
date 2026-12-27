@@ -52,6 +52,7 @@ details[open] summary > svg{transform:rotate(180deg)}
 .steps{padding:0 42px 22px 54px;line-height:1.7;color:#53645c}
 .steps p{white-space:pre-line}
 .steps p+p{margin-top:12px}
+.steps p+p:not(:has(strong)){border-top:1px solid #e8edea;margin-top:18px;padding-top:18px}
 .steps strong{display:block;font-size:.9em;color:#00734e}
 [role=status]{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142e24;color:white;padding:14px 20px;border-radius:12px;white-space:nowrap}
 @media(max-width:850px){.hero{background-size:47% auto,cover}}

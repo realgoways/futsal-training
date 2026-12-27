@@ -51,6 +51,7 @@ function render() {
   const month = months[index];
   const current = month.weeks[Number(number)-1] ? Number(number)-1 : 0;
   const week = month.weeks[current];
+  const title = week.title ?? week[0]; // v1.0.0 백업의 배열 형식도 지원
   const [year, mm] = month.date.split('-');
   const firstDay = new Date(Date.UTC(Number(year), Number(mm)-1, 1)).getUTCDay();
   const sunday = i => 1 + (7-firstDay)%7 + 7*i;
@@ -64,8 +65,8 @@ function render() {
   }
   get('nav').innerHTML = month.weeks.map((_,i) =>
     `<a href="${link(month,i)}" ${i===current?'aria-current="page"':''}>${i+1}주차<small>${Number(mm)}/${sunday(i)}(일)</small></a>`).join('');
-  get('#title').textContent = week[0];
-  document.title = 'DEOKSO ' + get('#date').textContent+' '+sunday(current)+'일(일) '+(current+1)+'주차 · '+week[0];
+  get('#title').textContent = title;
+  document.title = 'DEOKSO ' + get('#date').textContent+' '+sunday(current)+'일(일) '+(current+1)+'주차 · '+title;
   const rows = session(week);
   const total = rows.reduce((sum,row)=>sum+row[1],0);
   get('#time').innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>총 ${total}분`;
