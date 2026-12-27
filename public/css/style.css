@@ -10,8 +10,9 @@ header .bar{height:76px}
 button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;justify-content:center;border:1px solid #dce3df;border-radius:10px;height:40px;width:40px}
 button:disabled{opacity:.36;cursor:default}
 button:enabled:hover{background:#edf6f1}
-#share{width:auto;padding:0 15px;gap:7px;font-size:14px;font-weight:600}
-button svg,#time svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.band-link{display:inline-flex;align-items:center;flex:none;height:40px;border:1px solid #dce3df;border-radius:10px;color:#00734e;text-decoration:none;padding:0 15px;gap:7px;font-size:14px;font-weight:600}
+.band-link:hover{background:#edf6f1}
+.band-link svg,button svg,#time svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .month{margin:34px 0 18px}
 .controls{gap:8px}
 h1,h2,p{margin:0}
@@ -44,11 +45,11 @@ nav [aria-current]{background:#008457;color:white;border-color:#008457}
 .steps p+p{margin-top:12px}
 .steps p+p:not(:has(strong)){border-top:1px solid #e8edea;margin-top:18px;padding-top:18px}
 .steps strong{display:block;font-size:.9em;color:#00734e}
-[role=status]{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142e24;color:white;padding:14px 20px;border-radius:12px;white-space:nowrap}
+@media(max-width:380px){.band-link svg{display:none}}
 @media(max-width:850px){.hero{background-size:47% auto,cover}}
 @media(max-width:640px){
-.wrap{width:calc(100% - 32px)}header .bar{height:64px}.brand{font-size:clamp(12px,calc(6vw - 7px),17px);gap:6px}#share{flex:none}.brand svg{width:28px}
-#share{font-size:12px;padding:0 9px;height:35px}
+.wrap{width:calc(100% - 32px)}header .bar{height:64px}.brand{font-size:clamp(12px,calc(6vw - 7px),17px);gap:6px}.brand svg{width:28px}
+.band-link{font-size:12px;gap:3px;padding:0 9px;height:35px}
 .month{margin:22px 0 14px}h1{font-size:24px}
 .hero{padding:22px;background-size:120px auto,cover;background-position:right 5px top 5px,center;border-radius:15px}
 .hero h2{font-size:24px;margin-top:28px}.hero p{max-width:none;font-size:14px}

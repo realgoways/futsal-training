@@ -63,22 +63,7 @@ function render() {
       ${steps ? `<div class="steps">${steps}</div>` : ''}
     </section>`;
   }).join('');
-  get('#share').onclick = () => share(new URL(link(month,current),location.href).href);
 }
 
-let timer;
-async function share(url) {
-  try {
-    if (navigator.share) return await navigator.share({title:document.title,url});
-    await navigator.clipboard.writeText(url);
-    const status = get('[role=status]');
-    status.textContent = '훈련 링크를 복사했습니다.';
-    status.hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(()=> status.hidden=true,2200);
-  } catch(error) {
-    if(error.name !== 'AbortError') prompt('훈련 링크를 복사하세요.',url);
-  }
-}
 window.addEventListener('hashchange',render);
 render();
