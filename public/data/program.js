@@ -12,7 +12,7 @@ const months = [
         ],
         "basic": [
           {
-            "description": "사다리 코디네이션 및 반응 훈련",
+            "description": "",
             "point": ""
           }
         ],
@@ -24,13 +24,13 @@ const months = [
         ],
         "mission": "양발을 번갈아 쓰고 공을 발 가까이에 두세요.",
         "ballMasteryVideo": ["https://www.youtube.com/shorts/2see2I9pPAI", "https://www.instagram.com/p/DfpIoEOoDmi/", ""],
-        "basicVideo": ["https://www.instagram.com/reels/DPSjUC7AfUj/", "https://www.instagram.com/reels/Dd1IRMNzGI9/", ""],
+        "basicVideo": ["", "", ""],
         "advancedVideo": ["", "", ""]
       },
       {
         "title": "인아웃 드리블",
         "ballMastery": [
-          { "description": "체력 향상 및 스텝\n양발 점프 착지 후 곧바로 대쉬\n2. 뺵코스 후 점프 착지 후 대쉬 반복", "point": "점프 시 발목에 힘을 주고 빽코스는 잔발로!" }
+          { "description": "체력 향상 및 스텝\n1. 양발 점프 착지 후 곧바로 대쉬\n2. 뺵코스 후 점프 착지 후 대쉬 반복", "point": "점프 시 발목에 힘을 주고 빽코스는 잔발로!" }
         ],
         "basic": [
           {
@@ -60,7 +60,7 @@ const months = [
       {
         "title": "V자 드리블",
         "ballMastery": [
-          { "description": "", "point": "" }
+          { "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기", "point": "최대한 숙달시키기" }
         ],
         "basic": [
           {
@@ -83,14 +83,14 @@ const months = [
           }
         ],
         "mission": "앞이 막히면 공을 당겨 방향을 바꿔보세요.",
-        "ballMasteryVideo": ["", "", ""],
+        "ballMasteryVideo": ["https://www.youtube.com/shorts/2see2I9pPAI", "", ""],
         "basicVideo": ["https://www.youtube.com/shorts/4JCEv_ON7k4", "https://www.youtube.com/shorts/ii7DQyxZ6kQ", ""],
         "advancedVideo": ["https://www.youtube.com/shorts/ZNhAn0s6whc", "https://www.youtube.com/shorts/jGxG9N5o33I", ""]
       },
       {
         "title": "팬텀 드리블",
         "ballMastery": [
-          { "description": "", "point": "" }
+          { "description": "투스텝 피칭 + 한 발 밸런스 점프", "point": "" }
         ],
         "basic": [
           {
@@ -113,19 +113,19 @@ const months = [
           }
         ],
         "mission": "한 발로 끌고 다른 발로 밀어보세요.",
-        "ballMasteryVideo": ["", "", ""],
+        "ballMasteryVideo": ["https://www.youtube.com/shorts/tZgOpGZHjWI", "", ""],
         "basicVideo": ["https://www.youtube.com/shorts/J8bmv_EMuoE", "https://www.youtube.com/shorts/HqQ3QuM0ks8", ""],
         "advancedVideo": ["https://www.youtube.com/shorts/THBe5n5LKe8", "https://www.youtube.com/shorts/-qrEuCYBDa0", "https://www.youtube.com/shorts/8KtM9olK_ZI"]
       },
       {
         "title": "드리블 심화",
         "ballMastery": [
-          { "description": "", "point": "" }
+          { "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기", "point": "" }
         ],
         "basic": [
           {
-            "description": "지금까지 배운 드리블 및 스텝 훈련 반복 연습",
-            "point": ""
+            "description": "드래그 아웃사이드, 드래그 팬텀",
+            "point": "지금까지 배운 드리블 및 스텝 훈련 반복 연습"
           }
         ],
         "advanced": [
@@ -139,8 +139,8 @@ const months = [
           }
         ],
         "mission": "상대가 막은 쪽을 보고 배운 동작 하나로 빠져나가세요.",
-        "ballMasteryVideo": ["", "", ""],
-        "basicVideo": ["", "", ""],
+        "ballMasteryVideo": ["https://www.youtube.com/shorts/2see2I9pPAI", "", ""],
+        "basicVideo": ["https://www.youtube.com/shorts/2c1qtylhlbI", "", ""],
         "advancedVideo": ["https://www.youtube.com/shorts/WU3gOrXUwcw", "https://www.youtube.com/shorts/Kbr8djWJsZo", ""]
       }
     ]
@@ -153,7 +153,7 @@ const months = [
       {
         "title": "발바닥 이동 컨트롤",
         "ballMastery": [
-          { "description": "", "point": "" }
+          { "description": "애기들보다 잘할 수 있숴!", "point": "" }
         ],
         "basic": [
           {
@@ -172,14 +172,14 @@ const months = [
           }
         ],
         "mission": "공을 발바닥으로 옮겨 패스할 길을 만드세요.",
-        "ballMasteryVideo": ["", "", ""],
+        "ballMasteryVideo": ["https://www.youtube.com/shorts/GyO6wLtE-s4", "", ""],
         "basicVideo": ["https://www.instagram.com/reels/DPv0prlkn7V/", "https://www.youtube.com/shorts/ONiI4OIyAZM", "https://www.youtube.com/shorts/o9U9Fqw2ArM"],
         "advancedVideo": ["https://www.youtube.com/shorts/Rviu92N97yY", "", ""]
       },
       {
         "title": "인사이드, 아웃사이드 컨트롤",
         "ballMastery": [
-          { "description": "", "point": "" }
+          { "description": "2인 1조\n1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스", "point": "" }
         ],
         "basic": [
           {
@@ -194,7 +194,7 @@ const months = [
           }
         ],
         "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
-        "ballMasteryVideo": ["", "", ""],
+        "ballMasteryVideo": ["https://www.youtube.com/shorts/EdQbSnzmGPk", "", ""],
         "basicVideo": ["", "", ""],
         "advancedVideo": ["https://www.instagram.com/reels/DVkVzUigYPJ/", "", ""]
       },
@@ -223,7 +223,7 @@ const months = [
       {
         "title": "로빙 패스 & 공중볼 컨트롤",
         "ballMastery": [
-          { "description": "", "point": "" }
+          { "description": "다양한 스텝 연결해서 해보기", "point": "" }
         ],
         "basic": [
           {
@@ -246,7 +246,7 @@ const months = [
           }
         ],
         "mission": "튀어 오는 공은 먼저 발 가까이 멈춰보세요.",
-        "ballMasteryVideo": ["", "", ""],
+        "ballMasteryVideo": ["https://www.youtube.com/shorts/f8On6WtZMNc", "", ""],
         "basicVideo": ["https://www.instagram.com/reels/DX9AHgiJPQl/", "https://www.youtube.com/shorts/sf6fXUKhLkQ", ""],
         "advancedVideo": ["https://www.youtube.com/shorts/mr-kxRF4Ry0", "https://www.youtube.com/shorts/2LYpAQDnYpw", ""]
       }
