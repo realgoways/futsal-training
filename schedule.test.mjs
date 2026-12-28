@@ -16,12 +16,12 @@ const result = build(data,key);
 assert.deepEqual(result.visible,[data[0],data[2]]);
 assert(!JSON.stringify(result).includes('2027-02'));
 
-function page(bundle,search) {
+function page(bundle,search,hash='#2027-02/1') {
   const nodes={};
   const element=()=>({focus(){},setAttribute(){},showModal(){},close(){},
     replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)},querySelector(){return this}});
   const document={querySelector:s=>nodes[s]??=element(),createElement:element};
-  const location={search,hash:'#2027-02/1'};
+  const location={search,hash};
   runInNewContext(source,{document,location,window:{addEventListener(){},crypto:webcrypto},
     crypto:webcrypto,atob,TextDecoder,TextEncoder,URL,URLSearchParams,publicMonths:bundle.visible,sealed:bundle.sealed});
   return {nodes,location};
@@ -44,6 +44,13 @@ assert(!admin['#title']);
 await submit(key.toString('base64'));
 assert.equal(admin['#title'].textContent,'2027-02');
 assert.equal(admin['#visibility'].textContent,'비공개');
+assert.equal(admin['#member-link'].href,'./index.html');
+assert.equal(member.nodes['#admin-bar'].hidden,true);
+const publicAdmin=page(result,'?admin','#2027-03/1').nodes;
+publicAdmin['#key'].value=key.toString('base64');
+await publicAdmin['#gate'].onsubmit({preventDefault(){}});
+assert.equal(publicAdmin['#member-link'].href,'./index.html#2027-03/1');
+assert.equal(publicAdmin['#visibility'].textContent,'공개');
 admin['#pick-month'].onclick();
 assert.equal(admin['#month-grid'].buttons.filter(b=>!b.disabled).length,5);
 assert(page(build([data[1]],key),'').nodes.main.hidden);

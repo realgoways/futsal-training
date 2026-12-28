@@ -63,8 +63,14 @@ function render() {
   const [date, number] = location.hash.slice(1).split('/');
   const index = Math.max(0, months.findIndex(m => m.date === date));
   const month = months[index];
-  if (adminMode) get('#visibility').textContent = month.isPublic === true ? '공개' : '비공개';
   const current = month.weeks[Number(number)-1] ? Number(number)-1 : 0;
+  if (adminMode) {
+    const isPublic = month.isPublic === true;
+    const badge = get('#visibility');
+    badge.textContent = isPublic ? '공개' : '비공개';
+    badge.className = isPublic ? '' : 'private';
+    get('#member-link').href = './index.html' + (isPublic ? link(month, current) : '');
+  }
   const week = month.weeks[current];
   const title = week.title ?? week[0]; // v1.0.0 백업의 배열 형식도 지원
   const [year, mm] = month.date.split('-');

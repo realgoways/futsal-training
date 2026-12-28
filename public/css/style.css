@@ -86,7 +86,24 @@ nav small{font-size:clamp(10px,3vw,13px)}
 #error:empty{display:none}
 #gate button{width:100%;background:#008457;color:white;font-weight:700;height:46px}
 #gate a{display:block;margin-top:20px;text-align:center;color:#00734e;font-size:14px}
-#admin-bar{display:flex;align-items:center;justify-content:space-between;background:#123d32;color:white;padding:10px 16px;margin-top:20px;border-radius:12px}
-#admin-bar button{color:#123d32;width:auto;padding:0 16px;height:34px}
-#admin-bar span{color:#baff65}
+#admin-bar,.admin-label,.admin-actions,#member-link,#lock{display:flex;align-items:center;gap:8px}
+#admin-bar{position:sticky;top:8px;z-index:2;justify-content:space-between;flex-wrap:wrap;background:#5032a4;color:white;padding:13px 18px;margin-top:20px;border-radius:14px;box-shadow:0 4px 14px #35217426}
+#admin-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#admin-bar .admin-label svg{width:24px;height:24px}
+.admin-label strong{font-size:18px}
+#visibility{background:#eee9ff;color:#372170;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:700}
+#visibility:empty{display:none}
+#visibility.private{background:#ffe497;color:#562e00}
+#member-link,#lock{width:auto;justify-content:center;gap:5px;padding:0 13px;height:38px;border-radius:9px;font-size:14px;font-weight:600}
+#member-link{background:white;color:#43258c;text-decoration:none}
+#member-link:hover{background:#eee9ff}
+#lock{background:transparent;border:1px solid #ffffff85;color:white}
+#lock:hover{background:#ffffff20}
+@media(max-width:520px){
+  #admin-bar{padding:11px 14px;gap:10px;margin-top:14px}
+  .admin-label,.admin-actions{width:100%}
+  .admin-label strong{font-size:16px}
+  #visibility{margin-left:auto}
+  #member-link{flex:1;padding:0 5px}
+}
 #empty{text-align:center;margin-top:60px}
