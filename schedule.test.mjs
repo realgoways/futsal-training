@@ -19,7 +19,7 @@ assert(!JSON.stringify(result).includes('2027-02'));
 function page(bundle,search,hash='#2027-02/1') {
   const nodes={};
   const element=()=>({focus(){},setAttribute(){},showModal(){},close(){},
-    replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)},querySelector(){return this}});
+    replaceChildren(){this.buttons=[]},append(b){(this.buttons ??= []).push(b)},querySelector(){return this}});
   const document={querySelector:s=>nodes[s]??=element(),createElement:element};
   const location={search,hash};
   runInNewContext(source,{document,location,window:{addEventListener(){},crypto:webcrypto},
@@ -50,8 +50,13 @@ const publicAdmin=page(result,'?admin','#2027-03/1').nodes;
 publicAdmin['#key'].value=key.toString('base64');
 await publicAdmin['#gate'].onsubmit({preventDefault(){}});
 assert.equal(publicAdmin['#member-link'].href,'./index.html#2027-03/1');
-assert.equal(publicAdmin['#visibility'].textContent,'공개');
 admin['#pick-month'].onclick();
+assert.equal(admin['#month-status'].className,'private');
+assert.equal(publicAdmin['#visibility'].textContent,'공개 중');
+assert.deepEqual(admin['#month-grid'].buttons.slice(0,6).map(b=>b.buttons[0].textContent),
+  ['공개','비공개','공개','비공개','비공개','미등록']);
+assert(!member.nodes['#month-status']);
+assert(member.nodes['#month-grid'].buttons.every(b=>!b.buttons));
 assert.equal(admin['#month-grid'].buttons.filter(b=>!b.disabled).length,5);
 assert(page(build([data[1]],key),'').nodes.main.hidden);
 console.log('Schedule visibility and admin access tests passed');

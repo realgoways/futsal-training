@@ -46,6 +46,12 @@ function showCalendar(year, currentDate) {
     const button = document.createElement('button');
     button.textContent = number + '월';
     button.disabled = !target?.weeks.length;
+    if (adminMode) {
+      const status = document.createElement('small');
+      status.className = button.disabled ? 'missing' : target.isPublic === true ? 'published' : 'private';
+      status.textContent = button.disabled ? '미등록' : target.isPublic === true ? '공개' : '비공개';
+      button.append(status);
+    }
     if (date === currentDate) button.setAttribute('aria-current', 'date');
     button.onclick = () => {
       calendar.close();
@@ -66,8 +72,9 @@ function render() {
   const current = month.weeks[Number(number)-1] ? Number(number)-1 : 0;
   if (adminMode) {
     const isPublic = month.isPublic === true;
-    const badge = get('#visibility');
-    badge.textContent = isPublic ? '공개' : '비공개';
+    const badge = get('#month-status');
+    badge.hidden = false;
+    get('#visibility').textContent = isPublic ? '공개 중' : '비공개';
     badge.className = isPublic ? '' : 'private';
     get('#member-link').href = './index.html' + (isPublic ? link(month, current) : '');
   }

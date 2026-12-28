@@ -91,9 +91,25 @@ nav small{font-size:clamp(10px,3vw,13px)}
 #admin-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #admin-bar .admin-label svg{width:24px;height:24px}
 .admin-label strong{font-size:18px}
-#visibility{background:#eee9ff;color:#372170;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:700}
-#visibility:empty{display:none}
-#visibility.private{background:#ffe497;color:#562e00}
+#month-status{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#dff6e9;color:#006344;padding:6px 10px;border-radius:20px;font-size:13px;font-weight:700}
+#month-status.private{background:#ffebd1;color:#974100}
+#month-status svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#month-status.private .eye,#month-status:not(.private) .padlock{display:none}
+#month-grid button:has(small){flex-direction:column;height:62px;gap:4px}
+#month-grid button:has(small)[aria-current]{background:#f2efff;color:#43258c;border:2px solid #6444bf}
+#month-grid small{font-size:12px;font-weight:600;color:#56605c}
+#month-grid small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#909b96;margin-right:4px;vertical-align:1px}
+#month-grid .published{color:#006344}
+#month-grid .published::before{background:#008457}
+#month-grid .private{color:#974100}
+#month-grid .private::before{background:#f08318}
+#month-grid button:has(.missing){opacity:.7;background:#f5f7f6}
+@media(max-width:380px){
+  .month:has(#month-status:not([hidden])) .controls{gap:4px}
+  .month:has(#month-status:not([hidden])) button{width:34px;height:36px}
+  .month:has(#month-status:not([hidden])) h1{font-size:20px}
+  #month-status{font-size:12px;padding:5px 6px}
+}
 #member-link,#lock{width:auto;justify-content:center;gap:5px;padding:0 13px;height:38px;border-radius:9px;font-size:14px;font-weight:600}
 #member-link{background:white;color:#43258c;text-decoration:none}
 #member-link:hover{background:#eee9ff}
@@ -103,7 +119,6 @@ nav small{font-size:clamp(10px,3vw,13px)}
   #admin-bar{padding:11px 14px;gap:10px;margin-top:14px}
   .admin-label,.admin-actions{width:100%}
   .admin-label strong{font-size:16px}
-  #visibility{margin-left:auto}
   #member-link{flex:1;padding:0 5px}
 }
 #empty{text-align:center;margin-top:60px}
