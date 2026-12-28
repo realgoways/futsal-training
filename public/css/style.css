@@ -75,3 +75,18 @@ nav small{font-size:clamp(10px,3vw,13px)}
   .heading{gap:4px}
   #time svg{display:none}
 }
+
+[hidden]{display:none!important}
+#gate{max-width:min(400px,100% - 32px);margin:60px auto;padding:28px;background:white;border:1px solid #dee5e1;border-radius:18px}
+#gate h1{font-size:23px}
+#gate p,#empty{color:#52635b;font-size:15px;margin:12px 0 24px;line-height:1.6}
+#gate label{font-weight:600;font-size:14px}
+#gate input{display:block;border:1px solid #b7c9c0;border-radius:9px;padding:12px;width:100%;margin:8px 0 16px;font-size:16px}
+#gate #error{color:#ad3420}
+#error:empty{display:none}
+#gate button{width:100%;background:#008457;color:white;font-weight:700;height:46px}
+#gate a{display:block;margin-top:20px;text-align:center;color:#00734e;font-size:14px}
+#admin-bar{display:flex;align-items:center;justify-content:space-between;background:#123d32;color:white;padding:10px 16px;margin-top:20px;border-radius:12px}
+#admin-bar button{color:#123d32;width:auto;padding:0 16px;height:34px}
+#admin-bar span{color:#baff65}
+#empty{text-align:center;margin-top:60px}

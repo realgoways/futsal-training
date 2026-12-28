@@ -1,7 +1,14 @@
 const get = selector => document.querySelector(selector);
 const link = (month, week) => '#' + month.date + '/' + (week + 1);
 
+const adminMode = new URLSearchParams(location.search).has('admin');
+let months = [];
+
 const list = get('#list');
+
+function escapeText(text) {
+  return String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
 
 function videoUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
@@ -52,9 +59,11 @@ function showCalendar(year, currentDate) {
 
 function render() {
   if (calendar.open) calendar.close();
+  if (!months.length) return;
   const [date, number] = location.hash.slice(1).split('/');
   const index = Math.max(0, months.findIndex(m => m.date === date));
   const month = months[index];
+  if (adminMode) get('#visibility').textContent = month.isPublic === true ? '공개' : '비공개';
   const current = month.weeks[Number(number)-1] ? Number(number)-1 : 0;
   const week = month.weeks[current];
   const title = week.title ?? week[0]; // v1.0.0 백업의 배열 형식도 지원
@@ -73,14 +82,14 @@ function render() {
   get('nav').innerHTML = month.weeks.map((_,i) =>
     `<a href="${link(month,i)}" ${i===current?'aria-current="page"':''}>${i+1}주차<small>${Number(mm)}/${sunday(i)}(일)</small></a>`).join('');
   get('#title').textContent = title;
-  document.title = 'DEOKSO ' + get('#date').textContent+' '+sunday(current)+'일(일) '+(current+1)+'주차 · '+title;
+  document.title = adminMode ? 'DEOKSO 관리자 일정' : 'DEOKSO ' + get('#date').textContent+' '+sunday(current)+'일(일) '+(current+1)+'주차 · '+title;
   const rows = session(week);
   const total = rows.reduce((sum,row)=>sum+row[1],0);
   get('#time').innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>총 ${total}분`;
   list.innerHTML = rows.map(([name,min,description,video],i) => {
     const heading = `<b>${String(i+1).padStart(2,'0')}</b><span class="drill-name">${name}${videoLinks(video,name)}</span><span class="minutes">${min}분</span>`;
     const steps = description?.map(([label,text]) =>
-      `<p>${label ? `<strong>${label}</strong>` : ''}${text}</p>`
+      `<p>${label ? `<strong>${label}</strong>` : ''}${escapeText(text)}</p>`
     ).join('');
     return `<section class="drill">
       <h3 class="drill-heading">${heading}</h3>
@@ -89,5 +98,21 @@ function render() {
   }).join('');
 }
 
+function showSchedule(data) {
+  months = data.slice().sort((a,b) => a.date.localeCompare(b.date));
+  get('main').hidden = !months.length;
+  get('#empty').hidden = !!months.length;
+  get('#admin-bar').hidden = !adminMode;
+  if (!months.length) return;
+  get('.brand').href = link(months[0],0);
+  get('.brand').title = '첫 훈련 일정으로 이동';
+  render();
+}
+
 window.addEventListener('hashchange',render);
-render();
+const published = publicMonths.filter(month => month.isPublic === true);
+if (adminMode) {
+  requestKey(drafts => showSchedule([...published, ...drafts]));
+} else {
+  showSchedule(published);
+}
