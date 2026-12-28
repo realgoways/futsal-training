@@ -1,8 +1,18 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { randomBytes, createCipheriv } from 'node:crypto';
+import { randomBytes, createCipheriv, pbkdf2Sync } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-export function build(months, key) {
+export function build(months, credential) {
+  let key = credential;
+  let derivation = {};
+  if (typeof credential === 'string') {
+    const password = credential.trim().normalize('NFC');
+    if (!password || /[\r\n]/.test(password)) throw Error('비밀번호를 한 줄로 입력하세요.');
+    const salt = randomBytes(16);
+    const iterations = 600000;
+    key = pbkdf2Sync(password, salt, iterations, 32, 'sha256');
+    derivation = {salt:salt.toString('base64'), iterations};
+  }
   const dates = new Set();
   for (const month of months) {
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month.date) || dates.has(month.date) ||
@@ -20,23 +30,24 @@ export function build(months, key) {
   ]);
   return {
     visible,
-    sealed: {iv: iv.toString('base64'), data: encrypted.toString('base64')}
+    sealed: {...derivation, iv: iv.toString('base64'), data: encrypted.toString('base64')}
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const path = name => new URL(name, import.meta.url);
   const months = JSON.parse(readFileSync(path('private/program.json'), 'utf8'));
-  const keyFile = path('private/admin-key.txt');
-  if (!existsSync(keyFile)) {
-    if (!process.argv.includes('--init')) throw Error('관리자 키가 없습니다. 백업한 키를 복원하세요.');
-    writeFileSync(keyFile, randomBytes(32).toString('base64')+'\n', {mode:0o600, flag:'wx'});
+  const passwordFile = path('private/admin-password.txt');
+  const password = existsSync(passwordFile) ? readFileSync(passwordFile, 'utf8').trim() : '';
+  const output = path('public/data/sealed.js');
+  if (!password && existsSync(output) && readFileSync(output,'utf8').includes('"salt":')) {
+    throw Error('관리자 비밀번호를 private/admin-password.txt에 입력하세요.');
   }
-  const key = Buffer.from(readFileSync(keyFile, 'utf8').trim(), 'base64');
-  const {visible, sealed} = build(months, key);
+  const credential = password || Buffer.from(readFileSync(path('private/admin-key.txt'), 'utf8').trim(), 'base64');
+  const {visible, sealed} = build(months, credential);
   writeFileSync(path('public/data/program.js'),
     '// 자동 생성 파일입니다. private/program.json 수정 후 node build.mjs 실행\n' +
     'const publicMonths = ' + JSON.stringify(visible,null,2) + ';\n');
-  writeFileSync(path('public/data/sealed.js'), 'const sealed = ' + JSON.stringify(sealed) + ';\n');
+  writeFileSync(output, 'const sealed = ' + JSON.stringify(sealed) + ';\n');
   console.log('공개 %d개월, 전체 %d개월', visible.length, months.length);
 }

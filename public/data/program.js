@@ -10,20 +10,32 @@ const publicMonths = [
         "title": "볼터치 기본기 및 스텝 기초",
         "ballMastery": [
           {
-            "description": "",
+            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
+            "point": "최대한 빠르게"
+          },
+          {
+            "description": "1. 아웃사이드로 볼 이동 밟아서 세우고 반대로 이동\n2. 아웃사이드로 볼 이동 반대발 인사이드로 세우고 반대로 이동\n3. 사이드 스텝 연속으로 진행하며 볼 멈추지 않고 드리블 이어가기",
             "point": ""
           }
         ],
         "basic": [
           {
-            "description": "",
+            "description": "드리블, 스텝 모두 가능한 몸풀기",
+            "point": ""
+          },
+          {
+            "description": "방향 전환 드리블 세션\n1. 아웃사이드 > 발바닥\n2. 인사이드 > 발바닥 잡아놓고 턴",
             "point": ""
           }
         ],
         "advanced": [
           {
-            "description": "",
-            "point": ""
+            "description": "(2인 1조)\n1. 발등 드리블 후 아웃사이드 턴\n2. 인사이드 패스 및 사이드 스텝\n",
+            "point": "드리블은 짧은 터치, 패스는 정확하게!"
+          },
+          {
+            "description": "(2인 1조)\n사각형으로 콘 세운 후 마주보기 > 콘 사이로 패스 주고받기\n상대가 볼 터치를 실패하거나 콘을 맞춘다면 내가 WIN!",
+            "point": "초보자는 볼 컨트롤 후 이동하기! 중급자는 볼을 이동하면서 컨트롤까지! 상급자는 바디페인팅까지 추가하여 하기!"
           }
         ],
         "mission": "양발을 번갈아 쓰고 공을 발 가까이에 두세요.",
@@ -33,13 +45,13 @@ const publicMonths = [
           ""
         ],
         "basicVideo": [
-          "",
-          "",
+          "https://www.instagram.com/reels/DReXLZEAQ4a/",
+          "https://www.instagram.com/reels/De8Y0fHPqlq/",
           ""
         ],
         "advancedVideo": [
-          "",
-          "",
+          "https://www.instagram.com/p/DF9lD-DzKFn/",
+          "https://www.instagram.com/p/DYUjvo9TlHd/",
           ""
         ]
       },
@@ -88,7 +100,7 @@ const publicMonths = [
         ]
       },
       {
-        "title": "V자 드리블",
+        "title": "V컷 드리블",
         "ballMastery": [
           {
             "description": "(2인 1조) 발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
@@ -106,6 +118,10 @@ const publicMonths = [
           }
         ],
         "advanced": [
+          {
+            "description": "패스를 받아 인사이드 이동컨트롤 하며 실전처럼 움직이기\n인사이드 컨트롤 후 V컷 드리블 하여 콘 사이로 통과",
+            "point": "V컷 드리블 시 살짝 뒤로 점프 뛰어 길게 당긴 후 가지고 나가기"
+          },
           {
             "description": "8자 드리블 = 롤링 + V드래그",
             "point": ""
@@ -127,9 +143,9 @@ const publicMonths = [
           ""
         ],
         "advancedVideo": [
+          "https://www.youtube.com/shorts/PDZphh0WQUo",
           "https://www.youtube.com/shorts/ZNhAn0s6whc",
-          "https://www.youtube.com/shorts/jGxG9N5o33I",
-          ""
+          "https://www.youtube.com/shorts/jGxG9N5o33I"
         ]
       },
       {
@@ -174,7 +190,7 @@ const publicMonths = [
         "advancedVideo": [
           "https://www.youtube.com/shorts/THBe5n5LKe8",
           "https://www.youtube.com/shorts/-qrEuCYBDa0",
-          "https://www.youtube.com/shorts/8KtM9olK_ZI"
+          "https://www.youtube.com/shorts/bnB6n6rkd9c"
         ]
       },
       {
@@ -215,7 +231,7 @@ const publicMonths = [
         "advancedVideo": [
           "https://www.youtube.com/shorts/WU3gOrXUwcw",
           "https://www.youtube.com/shorts/Kbr8djWJsZo",
-          ""
+          "https://www.instagram.com/reels/DhPMtrTohF-/"
         ]
       }
     ]
@@ -320,8 +336,12 @@ const publicMonths = [
         ],
         "advanced": [
           {
-            "description": "3인 1조\n1. 콘을 돌아 가운데로 들어와 옆 사람에게 패스\n2. 다시 콘을 돌아 옆 사람에게 패스 반복",
+            "description": "(3인 1조)\n1. 콘을 돌아 가운데로 들어와 옆 사람에게 패스\n2. 다시 콘을 돌아 옆 사람에게 패스 반복",
             "point": "콘을 돌때 잔발 스탭하며 돌고 옆사람에 패스 시 꺾어서 패스가 아닌 디딤발을 정확하게 패스 주는쪽을 바라보고 패스하기"
+          },
+          {
+            "description": "패스를 받아 롤링 컨트롤 한번 후 패스하고 뒤로 무르기\n다시 패스 받아 바깥쪽으로 발바닥 이동컨트롤\n익숙해지면 이동할 때 고개 돌려 콘 색깔도 함께 말하기",
+            "point": "컨트롤 시 가고자 하는 방향으로 몸이 함께 이동하는게 가장 중요!"
           }
         ],
         "mission": "받기 전에 어깨 너머를 확인하세요.",

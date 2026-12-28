@@ -19,11 +19,11 @@ assert(!JSON.stringify(result).includes('2027-02'));
 function page(bundle,search) {
   const nodes={};
   const element=()=>({focus(){},setAttribute(){},showModal(){},close(){},
-    replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)},querySelector(){}});
+    replaceChildren(){this.buttons=[]},append(b){this.buttons.push(b)},querySelector(){return this}});
   const document={querySelector:s=>nodes[s]??=element(),createElement:element};
   const location={search,hash:'#2027-02/1'};
   runInNewContext(source,{document,location,window:{addEventListener(){},crypto:webcrypto},
-    crypto:webcrypto,atob,TextDecoder,URL,URLSearchParams,publicMonths:bundle.visible,sealed:bundle.sealed});
+    crypto:webcrypto,atob,TextDecoder,TextEncoder,URL,URLSearchParams,publicMonths:bundle.visible,sealed:bundle.sealed});
   return {nodes,location};
 }
 const member=page(result,'');
@@ -48,3 +48,17 @@ admin['#pick-month'].onclick();
 assert.equal(admin['#month-grid'].buttons.filter(b=>!b.disabled).length,5);
 assert(page(build([data[1]],key),'').nodes.main.hidden);
 console.log('Schedule visibility and admin access tests passed');
+
+const password = '테스트 ' + randomBytes(16).toString('hex');
+const protectedPage = page(build(data,password),'?admin').nodes;
+async function login(value) {
+  protectedPage['#key'].value = value;
+  await protectedPage['#gate'].onsubmit({preventDefault(){}});
+}
+await login(key.toString('base64'));
+assert(!protectedPage['#title']);
+await login(password.normalize('NFD'));
+assert.equal(protectedPage['#title'].textContent,'2027-02');
+assert.equal(protectedPage['#key'].value,'');
+assert.throws(()=>build(data,'   '));
+console.log('Password login tests passed');
