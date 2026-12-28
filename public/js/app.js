@@ -28,7 +28,30 @@ function videoLinks(value, name) {
   return `<span class="videos">${links.join('')}</span>`;
 }
 
+const calendar = get('#calendar');
+function showCalendar(year, currentDate) {
+  get('#calendar-title').textContent = year + '년 월 선택';
+  const grid = get('#month-grid');
+  grid.replaceChildren();
+  for (let number = 1; number <= 12; number++) {
+    const date = year + '-' + String(number).padStart(2, '0');
+    const target = months.find(month => month.date === date);
+    const button = document.createElement('button');
+    button.textContent = number + '월';
+    button.disabled = !target?.weeks.length;
+    if (date === currentDate) button.setAttribute('aria-current', 'date');
+    button.onclick = () => {
+      calendar.close();
+      location.hash = link(target, 0);
+    };
+    grid.append(button);
+  }
+  calendar.showModal();
+  grid.querySelector('[aria-current]')?.focus();
+}
+
 function render() {
+  if (calendar.open) calendar.close();
   const [date, number] = location.hash.slice(1).split('/');
   const index = Math.max(0, months.findIndex(m => m.date === date));
   const month = months[index];
@@ -38,6 +61,7 @@ function render() {
   const [year, mm] = month.date.split('-');
   const firstDay = new Date(Date.UTC(Number(year), Number(mm)-1, 1)).getUTCDay();
   const sunday = i => 1 + (7-firstDay)%7 + 7*i;
+  get('#pick-month').onclick = () => showCalendar(year, month.date);
   get('#date').textContent = year+'년 '+Number(mm)+'월';
   get('#theme').textContent = month.theme;
   get('#goal').textContent = month.goal;
