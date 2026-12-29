@@ -174,6 +174,10 @@ const publicMonths = [
           {
             "description": "뒤로 당긴 다음 앞으로 가는거 연습",
             "point": "뒤로 당기고 전진 못하면 나만 힘들다!"
+          },
+          {
+            "description": "1. 아웃사이드 헛다리 팬텀\n2. 인사이드 헛다리 팬텀\n",
+            "point": "처음엔 천천히! 익숙해지면 스피드 올려서!"
           }
         ],
         "mission": "한 발로 끌고 다른 발로 밀어보세요.",
@@ -204,17 +208,17 @@ const publicMonths = [
         "basic": [
           {
             "description": "드래그 아웃사이드, 드래그 팬텀",
-            "point": "지금까지 배운 드리블 및 스텝 훈련 반복 연습"
+            "point": "지금까지 배운 드리블 및 스텝 훈련 반복 연습, 양발 모두 연습하기"
           }
         ],
         "advanced": [
           {
             "description": "팬텀 + 롤링",
-            "point": ""
+            "point": "1명 수비해주고 실제 어떤 타이밍에 제쳐야하는지 연습!"
           },
           {
             "description": "V자 드래그 + 인사이드 턴 + 슈팅페인팅",
-            "point": ""
+            "point": "배운걸 총 동원해서 제쳐보기"
           }
         ],
         "mission": "상대가 막은 쪽을 보고 배운 동작 하나로 빠져나가세요.",
@@ -246,7 +250,7 @@ const publicMonths = [
         "title": "발바닥 이동 컨트롤",
         "ballMastery": [
           {
-            "description": "투스텝 피칭 + 한 발 밸런스 점프",
+            "description": "투스텝 피칭 + 한 발 밸런스 점프 + 두 발 점프 + 사이드 스텝 (다양하게 섞어서)",
             "point": ""
           }
         ],
@@ -264,6 +268,10 @@ const publicMonths = [
           {
             "description": "2인 1조\n1. 사이드 피칭 후 인사이드 패스 한번\n2.뒤로 빽스텝 후 나오면서 발바닥 컨트롤",
             "point": "논스톱 패스는 발목고정이 가장 중요! 컨트롤 시 살짝 점프 후 착지하면서 잡으면 스피드 향상"
+          },
+          {
+            "description": "패스를 받아 롤링 컨트롤 한번 후 패스하고 뒤로 무르기\n다시 패스 받아 바깥쪽으로 발바닥 이동컨트롤\n익숙해지면 이동할 때 고개 돌려 콘 색깔도 함께 말하기",
+            "point": "컨트롤 시 가고자 하는 방향으로 몸이 함께 이동하는게 가장 중요!"
           }
         ],
         "mission": "공을 발바닥으로 옮겨 패스할 길을 만드세요.",
@@ -279,7 +287,7 @@ const publicMonths = [
         ],
         "advancedVideo": [
           "https://www.youtube.com/shorts/Rviu92N97yY",
-          "",
+          "https://www.youtube.com/shorts/cf_ylSn-W70",
           ""
         ]
       },
@@ -293,14 +301,14 @@ const publicMonths = [
         ],
         "basic": [
           {
-            "description": "",
-            "point": ""
+            "description": "1. 폴대 사이로 아웃사이드 이동컨트롤 후 패스\n2. 뒤로 가서 인사이드 이동컨트롤 후 패스\n3. 마지막 도착 시 앞으로 나와 반복하기",
+            "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
           }
         ],
         "advanced": [
           {
-            "description": "1. 폴대 사이로 아웃사이드 이동컨트롤 후 패스\n2. 뒤로 가서 인사이드 이동컨트롤 후 패스\n3. 마지막 도착 시 앞으로 나와 반복하기",
-            "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
+            "description": "",
+            "point": ""
           }
         ],
         "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
@@ -310,12 +318,12 @@ const publicMonths = [
           ""
         ],
         "basicVideo": [
-          "",
+          "https://www.instagram.com/reels/DVkVzUigYPJ/",
           "",
           ""
         ],
         "advancedVideo": [
-          "https://www.instagram.com/reels/DVkVzUigYPJ/",
+          "",
           "",
           ""
         ]
@@ -338,10 +346,6 @@ const publicMonths = [
           {
             "description": "(3인 1조)\n1. 콘을 돌아 가운데로 들어와 옆 사람에게 패스\n2. 다시 콘을 돌아 옆 사람에게 패스 반복",
             "point": "콘을 돌때 잔발 스탭하며 돌고 옆사람에 패스 시 꺾어서 패스가 아닌 디딤발을 정확하게 패스 주는쪽을 바라보고 패스하기"
-          },
-          {
-            "description": "패스를 받아 롤링 컨트롤 한번 후 패스하고 뒤로 무르기\n다시 패스 받아 바깥쪽으로 발바닥 이동컨트롤\n익숙해지면 이동할 때 고개 돌려 콘 색깔도 함께 말하기",
-            "point": "컨트롤 시 가고자 하는 방향으로 몸이 함께 이동하는게 가장 중요!"
           }
         ],
         "mission": "받기 전에 어깨 너머를 확인하세요.",
@@ -404,6 +408,201 @@ const publicMonths = [
           "https://www.youtube.com/shorts/mr-kxRF4Ry0",
           "https://www.youtube.com/shorts/2LYpAQDnYpw",
           ""
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2027-03",
+    "isPublic": true,
+    "theme": "슈팅 & 연계 플레이",
+    "goal": "다양한 슈팅 기술을 익히고 드리블과 패스를 득점으로 연결합니다.",
+    "weeks": [
+      {
+        "title": "인사이드 슈팅",
+        "ballMastery": [
+          {
+            "description": "볼마스터리 1~5까지",
+            "point": "기본기를 탄탄하게!"
+          }
+        ],
+        "basic": [
+          {
+            "description": "인사이드 패스하듯이 갖다 대기",
+            "point": ""
+          },
+          {
+            "description": "골대 양쪽 끝에 공 하나씩 세워놓고 인사이드 슈팅으로 정확히 맞춰보기\n처음엔 정지되어 있는 상태에서 슛하기, 다음은 굴러오는 공에 스피드를 이용해서 슛하기",
+            "point": ""
+          }
+        ],
+        "advanced": [
+          {
+            "description": "1. 전력질주로 콘을 돌아서 코디네이션\n2. 패스 받아서 논스톱 슈팅",
+            "point": "코디네이션 및 대쉬는 빠르게! 슈팅 시 차고자 하는 코스로 정확하게 발목 고정 후 밀어넣기"
+          },
+          {
+            "description": "사방에서 굴러오는 공 타이밍에 맞춰 잡아놓고 인사이드 슈팅",
+            "point": "잔발로 디딤발 타이밍 조정!"
+          }
+        ],
+        "mission": "동료의 패스를 받기 전에 골대 양쪽을 살피고, 빈 쪽으로 발 안쪽을 이용해 낮게 슈팅해 보세요.",
+        "ballMasteryVideo": [
+          "https://www.instagram.com/reels/DeJW0FnSzRQ/",
+          "https://www.youtube.com/shorts/nDtpLn0R1zk",
+          ""
+        ],
+        "basicVideo": [
+          "https://www.youtube.com/shorts/0ztNsCckYUE",
+          "",
+          ""
+        ],
+        "advancedVideo": [
+          "https://www.youtube.com/shorts/Dx-h6fYHkOo",
+          "https://www.youtube.com/shorts/X-bDBGETcaI",
+          ""
+        ]
+      },
+      {
+        "title": "인스텝 슈팅",
+        "ballMastery": [
+          {
+            "description": "볼마스터리 6~9까지",
+            "point": "정확하게 먼저 하고 익숙해지면 스피드를 붙여서!"
+          }
+        ],
+        "basic": [
+          {
+            "description": "1. (벽 잡고)허공에 슈팅 자세 훈련\n2. 공 놓고 임팩트 훈련\n3. 디딤발 위치 신경쓰기\n4. 슈팅차며 감각 익히기",
+            "point": ""
+          },
+          {
+            "description": "1. 공은 큰 보폭으로 딱 설 수 있는 거리에 둔다.\n2.두번째 스텝이 디딤발이 되게 하고 주발로 크게 스윙해서 슈팅한다.",
+            "point": "발이 공에 닿는 순간만 힘! 발등 쭉 펴서 공 중심을 끝까지 보고 차기!"
+          },
+          {
+            "description": "시선 처리만 잘해도 골키퍼를 속일 수 있다",
+            "point": "공만 보고 있지 않기!"
+          }
+        ],
+        "advanced": [
+          {
+            "description": "1. 앞으로 첫 터치 > 바로 슈팅\n2. 사이드로 첫 터치 > 슈팅\n3. 앞으로 오는 공 > 논스톱 슈팅\n4. 발바닥 밀고 접기 > 슈팅\n5. 왼발 볼롤 > 슈팅\n6. 오른발 볼롤 > 슈팅\n7. 공중볼 터치 > 슈팅",
+            "point": ""
+          },
+          {
+            "description": "1. 공을 발에 가깝게 붙인 채 빠르게 드리블하고, 콘을 돌아 방향 전환한 뒤 정확하게 마무리 슛\n2. 질 좋은 패스와 적극적인 움직임이 핵심. 공을 받는 선수는 볼을 잘 준비해 두 번의 터치 안에 슛까지 연결\n3. 선수들이 계속 움직이며 원투 패스의 타이밍을 맞추고, 마지막에는 원터치로 마무리 슛까지",
+            "point": "드리블 컨트롤, 정확한 슛, 원터치 슛을 향상시키는데 도움!"
+          }
+        ],
+        "mission": "딱 한번이라도 발등뼈를 정확히 맞춰서 슈팅해보세요.",
+        "ballMasteryVideo": [
+          "https://www.instagram.com/reels/DeJW0FnSzRQ/",
+          "https://www.youtube.com/shorts/nDtpLn0R1zk",
+          ""
+        ],
+        "basicVideo": [
+          "https://www.youtube.com/shorts/bcuFi2a5fUg",
+          "https://www.instagram.com/reel/DLUTfiNzW42/",
+          "https://www.instagram.com/reels/DQrAGJXkgd9/"
+        ],
+        "advancedVideo": [
+          "https://www.instagram.com/reel/DONb_CVErjp/",
+          "https://www.instagram.com/reels/DhNEhSCNhho/",
+          ""
+        ]
+      },
+      {
+        "title": "2:1 패스",
+        "ballMastery": [
+          {
+            "description": "",
+            "point": ""
+          }
+        ],
+        "basic": [
+          {
+            "description": "(3인 1조) 2:1 패스",
+            "point": ""
+          },
+          {
+            "description": "사각형으로 콘 세운 후 마주보기 > 콘 사이로 패스 주고받기\n상대가 볼 터치를 실패하거나 콘을 맞춘다면 내가 WIN!",
+            "point": "초보자는 볼 컨트롤 후 이동하기! 중급자는 볼을 이동하면서 컨트롤까지! 상급자는 바디페인팅까지 추가하여 하기!"
+          }
+        ],
+        "advanced": [
+          {
+            "description": "(2인 1조)\n1. 가운데 패스 1번 후 사이드로 이동\n2. 사이드 패스 1번 후 가운데로 이동\n3. 가운데 패스 1번 후 반대 사이드로 이동\n4. 사이드 패스 1번 후 가운데로 이동\n역할 바꿔서 하기",
+            "point": "자세를 낮춘 후 패스 강약 조절하며 발목 고정하기!\n사이드 스텝 시 중심을 낮춰 이동하면 더 좋음!!"
+          },
+          {
+            "description": "패스 & 컨트롤 향상 레크레이션(복식 패스민턴)\n 2인씩 짝을 짓고 양쪽에 마주 선다. 규칙은 한 사람은 공 터치, 다음 사람은 패스로 공격\n반대편 사람도 마찬가지로 진행",
+            "point": ""
+          }
+        ],
+        "mission": "동료와 수비 한 명을 상대할 때, 수비가 나에게 다가오면 동료에게 패스하고 빈 곳으로 뛰어가 다시 받아보세요.",
+        "ballMasteryVideo": [
+          "https://www.instagram.com/reels/DfrTsKHuMFU/",
+          "",
+          ""
+        ],
+        "basicVideo": [
+          "https://www.youtube.com/shorts/_lBRiaq_yeA",
+          "https://www.instagram.com/p/DYUjvo9TlHd/",
+          ""
+        ],
+        "advancedVideo": [
+          "https://www.youtube.com/shorts/T_Qby2iidMA",
+          "https://www.youtube.com/shorts/bsDJtfmfdaY",
+          "https://www.instagram.com/p/DgT_zlrzo6x/"
+        ]
+      },
+      {
+        "title": "다양한 상황 훈련",
+        "ballMastery": [
+          {
+            "description": "둥글게 둥글게",
+            "point": ""
+          },
+          {
+            "description": "가볍게 로테이션 훈련",
+            "point": ""
+          }
+        ],
+        "basic": [
+          {
+            "description": "공을 가진 사람이 콘 사이로 진입하면 수비수가 따라갑니다.\n수비수는 콘 바깥으로만 이동할 수 있으며, 공을 가진 사람은 어깨 너머로 수비수의 방향을 확인하고 반대 방향으로 이동해야 합니다.",
+            "point": "공만 보지 말고 고개를 돌려 주변 상황을 확인하는 훈련!"
+          },
+          {
+            "description": "(밟아 훈련)\n1. 마주본 상태에서 다리 벌리고 있기\n2. 다리 사이로 공 밀어주기\n3. 돌아서서 공을 밟아주고 다시 돌아와 반복",
+            "point": "공을 밀어주는 사람은 너무 강하게가 아닌 발바닥으로 밀어주기, 공을 밟는 사람은 땅에 붙은 상태로 밟지 말고 낮은 점프를 뛰며 밟아 주고 착지하기"
+          }
+        ],
+        "advanced": [
+          {
+            "description": "(2인 1조) 전술 플레이 연습하기",
+            "point": ""
+          },
+          {
+            "description": "(3인 1조) 전술 플레이 연습하기",
+            "point": ""
+          }
+        ],
+        "mission": "공을 받기 전에 수비 위치를 확인하세요. 앞이 열리면 직접 몰고 가고, 막히면 옆 동료에게 패스해 보세요.",
+        "ballMasteryVideo": [
+          "https://www.youtube.com/shorts/dCUcepk21dc",
+          "https://www.youtube.com/shorts/eG3Jq0oTF6o",
+          ""
+        ],
+        "basicVideo": [
+          "https://www.instagram.com/p/DgdU2SHM-zk/",
+          "https://www.youtube.com/shorts/aP51l3TuroM",
+          ""
+        ],
+        "advancedVideo": [
+          "https://www.youtube.com/shorts/xyokyeCDj3Y",
+          "https://www.youtube.com/shorts/OlxOTd5ftzQ"
         ]
       }
     ]
