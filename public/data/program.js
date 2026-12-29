@@ -516,7 +516,7 @@ const publicMonths = [
         "title": "2:1 패스",
         "ballMastery": [
           {
-            "description": "",
+            "description": "발바닥 볼터치 왕복 (앞으로, 뒤로) - 롤링 드리블 (빠르게) - 체크백 + 롤링 - 인사이드 + 아웃사이드 (빠르게)",
             "point": ""
           }
         ],
@@ -542,8 +542,8 @@ const publicMonths = [
         ],
         "mission": "동료와 수비 한 명을 상대할 때, 수비가 나에게 다가오면 동료에게 패스하고 빈 곳으로 뛰어가 다시 받아보세요.",
         "ballMasteryVideo": [
+          "https://www.instagram.com/p/DfzLwomvhjm/",
           "https://www.instagram.com/reels/DfrTsKHuMFU/",
-          "",
           ""
         ],
         "basicVideo": [
