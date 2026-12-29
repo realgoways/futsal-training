@@ -301,13 +301,21 @@ const publicMonths = [
         ],
         "basic": [
           {
+            "description": "인사이드 이동 컨트롤\n1. 발은 최대한 낮은 타점에서 공에 터치\n2. 발 안쪽 인사이드를 이용해 내가 이동하려는 방향으로 터치\n3. 무릎은 굽혀주고 발은 눕혀주면서 이동",
+            "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
+          },
+          {
+            "description": "아웃사이드 이동 컨트롤\n1. 몸을 옆으로 틀어서 공을 받으세요.\n2. 발끝을 올린 상태에서 임팩트하세요.\n3. 발을 앞으로 올리면서 준비동작을 가져간 다음 컨트롤하세요.",
+            "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
+          },
+          {
             "description": "1. 폴대 사이로 아웃사이드 이동컨트롤 후 패스\n2. 뒤로 가서 인사이드 이동컨트롤 후 패스\n3. 마지막 도착 시 앞으로 나와 반복하기",
             "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
           }
         ],
         "advanced": [
           {
-            "description": "",
+            "description": "(3인 1조)\n가운데 사람이 왼쪽 or 오른쪽으로 돌때 아웃사이드 컨트롤 활용하기",
             "point": ""
           }
         ],
@@ -318,12 +326,12 @@ const publicMonths = [
           ""
         ],
         "basicVideo": [
-          "https://www.instagram.com/reels/DVkVzUigYPJ/",
-          "",
-          ""
+          "https://www.youtube.com/shorts/WS39c-Vsxww",
+          "https://www.youtube.com/shorts/GFducVh8w5o",
+          "https://www.instagram.com/reels/DVkVzUigYPJ/"
         ],
         "advancedVideo": [
-          "",
+          "https://www.youtube.com/shorts/JI-92YAFGys",
           "",
           ""
         ]
@@ -381,6 +389,10 @@ const publicMonths = [
           {
             "description": "공중볼 컨트롤\n무릎을 높이 올리지 말고 낙하 지점 찾아서 발 대주기",
             "point": ""
+          },
+          {
+            "description": "공중볼 아웃사이드 컨트롤",
+            "point": ""
           }
         ],
         "advanced": [
@@ -402,7 +414,7 @@ const publicMonths = [
         "basicVideo": [
           "https://www.instagram.com/reels/DX9AHgiJPQl/",
           "https://www.youtube.com/shorts/sf6fXUKhLkQ",
-          ""
+          "https://www.youtube.com/shorts/eodeFj1TvF4"
         ],
         "advancedVideo": [
           "https://www.youtube.com/shorts/mr-kxRF4Ry0",
@@ -575,14 +587,14 @@ const publicMonths = [
             "point": "공만 보지 말고 고개를 돌려 주변 상황을 확인하는 훈련!"
           },
           {
-            "description": "(밟아 훈련)\n1. 마주본 상태에서 다리 벌리고 있기\n2. 다리 사이로 공 밀어주기\n3. 돌아서서 공을 밟아주고 다시 돌아와 반복",
+            "description": "(밟아 훈련, 2인 1조)\n1. 마주본 상태에서 다리 벌리고 있기\n2. 다리 사이로 공 밀어주기\n3. 돌아서서 공을 밟아주고 다시 돌아와 반복",
             "point": "공을 밀어주는 사람은 너무 강하게가 아닌 발바닥으로 밀어주기, 공을 밟는 사람은 땅에 붙은 상태로 밟지 말고 낮은 점프를 뛰며 밟아 주고 착지하기"
           }
         ],
         "advanced": [
           {
-            "description": "(2인 1조) 전술 플레이 연습하기",
-            "point": ""
+            "description": "(2인 1조) 전술 플레이 연습하기\n1. 패스를 주고 동료 뒤로 돌아뛰기\n2. 패스를 받은 사람은 롤링 컨트롤 후 뒤로 공 밟기\n3. 뒤로 돈 사람이 논스톱으로 슈팅",
+            "point": "뒷 사람이 밟아 콜을 해줘야하고 밟는 사람은 길게 밀기! 공을 밟는 타이밍을 맞추는게 중요!"
           },
           {
             "description": "(3인 1조) 전술 플레이 연습하기",
@@ -598,7 +610,7 @@ const publicMonths = [
         "basicVideo": [
           "https://www.instagram.com/p/DgdU2SHM-zk/",
           "https://www.youtube.com/shorts/aP51l3TuroM",
-          ""
+          "https://www.youtube.com/shorts/_Fr_AjfTRNw"
         ],
         "advancedVideo": [
           "https://www.youtube.com/shorts/xyokyeCDj3Y",
