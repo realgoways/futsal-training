@@ -30,7 +30,7 @@ const publicMonths = [
         ],
         "advanced": [
           {
-            "description": "(2인 1조)\n1. 발등 드리블 후 아웃사이드 턴\n2. 인사이드 패스 및 사이드 스텝\n",
+            "description": "1. 발등 드리블 후 아웃사이드 턴\n2. 인사이드 패스 및 사이드 스텝\n",
             "point": "드리블은 짧은 터치, 패스는 정확하게!"
           },
           {
@@ -79,7 +79,7 @@ const publicMonths = [
             "point": "아웃 드리블 할 때 차지 말고 추진력으로 쭉 밀고 나가기"
           },
           {
-            "description": "1. 아웃사이드 드리블 후 발바닥으로 공 세우기\n2. 양발 한 번씩 논스톱 패스\n3. 패스해 준 사람이 드리블로 반복 진행",
+            "description": "(2인 1조)\n1. 아웃사이드 드리블 후 발바닥으로 공 세우기\n2. 양발 한 번씩 논스톱 패스\n3. 패스해 준 사람이 드리블로 반복 진행",
             "point": "아웃사이드 드리블 시 치고 나가는게 아닌 몸과 함께 밀고 나가며 공을 세운 후 디딤발을 넓게 둬야 다음 동작이 편함"
           }
         ],
@@ -119,7 +119,7 @@ const publicMonths = [
         ],
         "advanced": [
           {
-            "description": "패스를 받아 인사이드 이동컨트롤 하며 실전처럼 움직이기\n인사이드 컨트롤 후 V컷 드리블 하여 콘 사이로 통과",
+            "description": "(2인 1조)\n패스를 받아 인사이드 이동컨트롤 하며 실전처럼 움직이기\n인사이드 컨트롤 후 V컷 드리블 하여 콘 사이로 통과",
             "point": "V컷 드리블 시 살짝 뒤로 점프 뛰어 길게 당긴 후 가지고 나가기"
           },
           {
@@ -219,6 +219,10 @@ const publicMonths = [
           {
             "description": "V자 드래그 + 인사이드 턴 + 슈팅페인팅",
             "point": "배운걸 총 동원해서 제쳐보기"
+          },
+          {
+            "description": "(2인 1조) 술래잡기\n공을 가지고 각 콘에서 마주보고 시작하기\n술래는 공을 드리블하여 상대편을 잡으러 가고 상대편은 공을 드리블하여 도망가기",
+            "point": "짧은 터치 드리블이 중요하며 턴 드리블도 중요!"
           }
         ],
         "mission": "상대가 막은 쪽을 보고 배운 동작 하나로 빠져나가세요.",
@@ -235,7 +239,7 @@ const publicMonths = [
         "advancedVideo": [
           "https://www.youtube.com/shorts/WU3gOrXUwcw",
           "https://www.youtube.com/shorts/Kbr8djWJsZo",
-          "https://www.instagram.com/reels/DhPMtrTohF-/"
+          "https://www.youtube.com/shorts/jl_bDH0y2Mg"
         ]
       }
     ]
@@ -256,7 +260,7 @@ const publicMonths = [
         ],
         "basic": [
           {
-            "description": "1. 공을 잡고 인사이드 패스\n2. 공을 옆으로 밀고 인사이드 패스\n3. 공을 앞으로 밀고 인사이드 패스\n4. 공을 뒤로 당기고 인사이드 패스\n5. 공을 옆으로 발바닥으로 굴리고 패스\n6. 논스톱 인사이드 패스",
+            "description": "(2인 1조)\n1. 공을 잡고 인사이드 패스\n2. 공을 옆으로 밀고 인사이드 패스\n3. 공을 앞으로 밀고 인사이드 패스\n4. 공을 뒤로 당기고 인사이드 패스\n5. 공을 옆으로 발바닥으로 굴리고 패스\n6. 논스톱 인사이드 패스",
             "point": "공 받을때 발바닥으로 컨트롤하기"
           },
           {
@@ -266,11 +270,11 @@ const publicMonths = [
         ],
         "advanced": [
           {
-            "description": "2인 1조\n1. 사이드 피칭 후 인사이드 패스 한번\n2.뒤로 빽스텝 후 나오면서 발바닥 컨트롤",
+            "description": "(2인 1조)\n1. 사이드 피칭 후 인사이드 패스 한번\n2.뒤로 빽스텝 후 나오면서 발바닥 컨트롤",
             "point": "논스톱 패스는 발목고정이 가장 중요! 컨트롤 시 살짝 점프 후 착지하면서 잡으면 스피드 향상"
           },
           {
-            "description": "패스를 받아 롤링 컨트롤 한번 후 패스하고 뒤로 무르기\n다시 패스 받아 바깥쪽으로 발바닥 이동컨트롤\n익숙해지면 이동할 때 고개 돌려 콘 색깔도 함께 말하기",
+            "description": "(2인 1조)\n패스를 받아 롤링 컨트롤 한번 후 패스하고 뒤로 무르기\n다시 패스 받아 바깥쪽으로 발바닥 이동컨트롤\n익숙해지면 이동할 때 고개 돌려 콘 색깔도 함께 말하기",
             "point": "컨트롤 시 가고자 하는 방향으로 몸이 함께 이동하는게 가장 중요!"
           }
         ],
@@ -295,7 +299,7 @@ const publicMonths = [
         "title": "인사이드, 아웃사이드 컨트롤",
         "ballMastery": [
           {
-            "description": "2인 1조\n1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스",
+            "description": "(2인 1조)\n1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스",
             "point": ""
           }
         ],
@@ -309,7 +313,7 @@ const publicMonths = [
             "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
           },
           {
-            "description": "1. 폴대 사이로 아웃사이드 이동컨트롤 후 패스\n2. 뒤로 가서 인사이드 이동컨트롤 후 패스\n3. 마지막 도착 시 앞으로 나와 반복하기",
+            "description": "(2인 1조)\n1. 폴대 사이로 아웃사이드 이동컨트롤 후 패스\n2. 뒤로 가서 인사이드 이동컨트롤 후 패스\n3. 마지막 도착 시 앞으로 나와 반복하기",
             "point": "이동컨트롤 시 디딤발보다 앞에서 컨트롤 해야하며, 몸이 같이 이동하고 발목 고정하기"
           }
         ],
@@ -346,7 +350,7 @@ const publicMonths = [
         ],
         "basic": [
           {
-            "description": "1.패스 후 접근하여 논스톱 패스 한번\n2.사이드 스텝 후 논스톱 패스 한번 하고 뒤로 무르기\n3.몸을 열어서 반대편 사람에게 논스톱 패스",
+            "description": "(3인 1조)\n1.패스 후 접근하여 논스톱 패스 한번\n2.사이드 스텝 후 논스톱 패스 한번 하고 뒤로 무르기\n3.몸을 열어서 반대편 사람에게 논스톱 패스",
             "point": "계속 움직이는 훈련이라 패스 자세가 무너지지 않는게 중요"
           }
         ],
@@ -434,8 +438,12 @@ const publicMonths = [
         "title": "인사이드 슈팅",
         "ballMastery": [
           {
-            "description": "볼마스터리 1~5까지",
+            "description": "1평 볼마스터리",
             "point": "기본기를 탄탄하게!"
+          },
+          {
+            "description": "볼마스터리 연계",
+            "point": "제자리에서 인사이드 터치 - 호각소리에 맞춰 왼쪽콘 돌기 - 다시 인사이드 터치 - 호각소리에 맞춰 오른쪽콘 돌기 - 다시 인사이드 터치 - 호각 소리에 맞춰 정면 지그재그 드리블"
           }
         ],
         "basic": [
@@ -461,7 +469,7 @@ const publicMonths = [
         "mission": "동료의 패스를 받기 전에 골대 양쪽을 살피고, 빈 쪽으로 발 안쪽을 이용해 낮게 슈팅해 보세요.",
         "ballMasteryVideo": [
           "https://www.instagram.com/reels/DeJW0FnSzRQ/",
-          "https://www.youtube.com/shorts/nDtpLn0R1zk",
+          "https://www.instagram.com/reels/DfrTsKHuMFU/",
           ""
         ],
         "basicVideo": [
@@ -479,8 +487,12 @@ const publicMonths = [
         "title": "인스텝 슈팅",
         "ballMastery": [
           {
-            "description": "볼마스터리 6~9까지",
+            "description": "1평 볼마스터리",
             "point": "정확하게 먼저 하고 익숙해지면 스피드를 붙여서!"
+          },
+          {
+            "description": "볼마스터리 연계",
+            "point": "제자리에서 인사이드 터치 - 호각소리에 맞춰 왼쪽콘 돌기 - 다시 인사이드 터치 - 호각소리에 맞춰 오른쪽콘 돌기 - 다시 인사이드 터치 - 호각 소리에 맞춰 정면 지그재그 드리블"
           }
         ],
         "basic": [
@@ -510,7 +522,7 @@ const publicMonths = [
         "mission": "딱 한번이라도 발등뼈를 정확히 맞춰서 슈팅해보세요.",
         "ballMasteryVideo": [
           "https://www.instagram.com/reels/DeJW0FnSzRQ/",
-          "https://www.youtube.com/shorts/nDtpLn0R1zk",
+          "https://www.instagram.com/reels/DfrTsKHuMFU/",
           ""
         ],
         "basicVideo": [
@@ -529,6 +541,10 @@ const publicMonths = [
         "ballMastery": [
           {
             "description": "발바닥 볼터치 왕복 (앞으로, 뒤로) - 롤링 드리블 (빠르게) - 체크백 + 롤링 - 인사이드 + 아웃사이드 (빠르게)",
+            "point": ""
+          },
+          {
+            "description": "인사이드로 U자 그리기 - 아웃사이드로 U자 그리기 - 콘을 두고 사각형 그리기",
             "point": ""
           }
         ],
@@ -555,7 +571,7 @@ const publicMonths = [
         "mission": "동료와 수비 한 명을 상대할 때, 수비가 나에게 다가오면 동료에게 패스하고 빈 곳으로 뛰어가 다시 받아보세요.",
         "ballMasteryVideo": [
           "https://www.instagram.com/p/DfzLwomvhjm/",
-          "https://www.instagram.com/reels/DfrTsKHuMFU/",
+          "https://www.youtube.com/shorts/nDtpLn0R1zk",
           ""
         ],
         "basicVideo": [
@@ -583,7 +599,7 @@ const publicMonths = [
         ],
         "basic": [
           {
-            "description": "공을 가진 사람이 콘 사이로 진입하면 수비수가 따라갑니다.\n수비수는 콘 바깥으로만 이동할 수 있으며, 공을 가진 사람은 어깨 너머로 수비수의 방향을 확인하고 반대 방향으로 이동해야 합니다.",
+            "description": "(2인 1조)\n공을 가진 사람이 콘 사이로 진입하면 수비수가 따라갑니다.\n수비수는 콘 바깥으로만 이동할 수 있으며, 공을 가진 사람은 어깨 너머로 수비수의 방향을 확인하고 반대 방향으로 이동해야 합니다.",
             "point": "공만 보지 말고 고개를 돌려 주변 상황을 확인하는 훈련!"
           },
           {
