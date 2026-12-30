@@ -46,6 +46,8 @@ assert.equal(admin['#title'].textContent,'2027-02');
 assert.equal(admin['#visibility'].textContent,'비공개');
 assert.equal(admin['#member-link'].href,'./index.html');
 assert.equal(member.nodes['#admin-bar'].hidden,true);
+assert.equal(member.nodes['.page-tabs'].hidden,true);
+assert.equal(admin['.page-tabs'].hidden,false);
 const publicAdmin=page(result,'?admin','#2027-03/1').nodes;
 publicAdmin['#key'].value=key.toString('base64');
 await publicAdmin['#gate'].onsubmit({preventDefault(){}});
@@ -69,6 +71,7 @@ async function login(value) {
 }
 await login(key.toString('base64'));
 assert(!protectedPage['#title']);
+assert(!protectedPage['.page-tabs']);
 await login(password.normalize('NFD'));
 assert.equal(protectedPage['#title'].textContent,'2027-02');
 assert.equal(protectedPage['#key'].value,'');

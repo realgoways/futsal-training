@@ -153,6 +153,7 @@ function showSchedule(data) {
   get('main').hidden = !months.length;
   get('#empty').hidden = !!months.length;
   get('#admin-bar').hidden = !adminMode;
+  get('.page-tabs').hidden = !adminMode;
   renderGroupDrills();
   if (!months.length) return;
   get('.brand').href = link(months[0],0);
