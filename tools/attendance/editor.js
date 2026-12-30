@@ -78,8 +78,8 @@ function showSession() {
   const cancelled=s.status==='CANCELLED';
   $('all').disabled=cancelled;
   $('info').textContent=cancelled?'팀 훈련 취소로 집계에서 제외됩니다. 기존 기록은 보관됩니다.':
-    s.status==='SCHEDULED'?'출석을 선택하면 이 훈련이 진행 완료로 바뀝니다. 전원 정시 출석은 사전 신청 기준입니다.':
-    '전원 정시 출석은 사전 신청 기준입니다. 미집계는 점수와 결석에 포함되지 않습니다.';
+    s.status==='SCHEDULED'?'출석을 선택하면 이 훈련이 진행 완료로 바뀝니다. 전원 정시 출석은 참석 투표 기준입니다.':
+    '전원 정시 출석은 참석 투표 기준입니다. 미집계는 점수와 결석에 포함되지 않습니다.';
   const roster=new Set(members.map(m=>m.id));
   const extra=Object.keys(s.records||{}).filter(id=>!roster.has(id)).length;
   if(extra) $('info').textContent+=' 명단에 없는 '+extra+'명의 기록도 유지됩니다. 회원 파일을 확인하세요.';

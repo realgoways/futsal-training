@@ -72,7 +72,7 @@ export function encouragement(row, quarter) {
   if (!remaining) return '이번 분기 훈련이 끝났어요. 함께해 주셔서 고맙습니다!';
   if (next) {
     if (gap > remaining * maxPerSession) return '남은 훈련만으로는 다음 등급에 도달하기 어려워요. 마지막까지 함께해요!';
-    if (gap <= maxPerSession) return '다음 훈련에 사전 신청하고 정시 출석하면 ' + next.name + ' 달성!';
+    if (gap <= maxPerSession) return '다음 훈련에 참석 투표 후 정시 출석하면 ' + next.name + ' 달성!';
     return next.name + ' 달성까지 ' + gap + '점 남았어요!';
   }
   return grade.name + ' 등급을 달성했어요!' +

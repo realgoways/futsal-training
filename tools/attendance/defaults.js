@@ -72,22 +72,22 @@ const defaults = {
     ],
     "scores": {
       "ON_TIME": {
-        "label": "사전 참석 신청 + 정시 출석",
+        "label": "참석 투표 + 정시 출석",
         "points": 12,
         "type": "onTime"
       },
       "LATE": {
-        "label": "사전 참석 신청 + 지각",
+        "label": "참석 투표 + 지각",
         "points": 10,
         "type": "late"
       },
       "WALK_IN": {
-        "label": "사전 신청 없이 정시 출석",
+        "label": "참석 투표 없이 정시 출석",
         "points": 9,
         "type": "onTime"
       },
       "WALK_IN_LATE": {
-        "label": "사전 신청 없이 지각",
+        "label": "참석 투표 없이 지각",
         "points": 7,
         "type": "late"
       },
@@ -97,12 +97,12 @@ const defaults = {
         "type": "absent"
       },
       "CANCELLED": {
-        "label": "사전 참석 후 개인 취소",
+        "label": "참석 투표 후 개인 취소",
         "points": 0,
         "type": "absent"
       },
       "NO_SHOW": {
-        "label": "무단 불참",
+        "label": "참석 투표 후 무단 불참",
         "points": -5,
         "type": "noShow"
       }

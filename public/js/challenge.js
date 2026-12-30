@@ -8,7 +8,7 @@ const bar = (n,label) => `<progress value="${n}" max="100" aria-label="${label}"
 const gradeName = r => r.grade?.name ?? '일반';
 const badge = r => `<span class="badge ${gradeName(r)}">${gradeName(r)}</span>`;
 const points = value => value > 0 ? '+' + value : String(value);
-const legend = {onTime:'정시',late:'지각',absent:'불참·개인 취소',noShow:'무단 불참',future:'예정',pending:'미집계',off:'훈련 취소'};
+const legend = {onTime:'정시',late:'지각',absent:'불참·개인 취소',noShow:'참석 투표 후 무단 불참',future:'예정',pending:'미집계',off:'훈련 취소'};
 const status = s => `<span class="status ${s.type}">${s.points == null ? s.label : points(s.points)}</span>`;
 const load = async path => {
   const response = await fetch('data/'+path+'.json',{cache:'no-cache'});
@@ -43,7 +43,7 @@ function memberCard(r,q,sessions) {
       <div class="stats">
         <span>출석<b>${r.attended}회</b></span><span>정시<b>${r.onTime}회</b></span>
         <span>지각<b>${r.late}회</b></span><span>결석<b>${r.absent+r.noShow}회</b></span>
-        <span>무단 불참<b>${r.noShow}회</b></span><span>출석률<b>${pct(r.rate)}</b></span>
+        <span>참석 투표 후 무단 불참<b>${r.noShow}회</b></span><span>출석률<b>${pct(r.rate)}</b></span>
       </div>
       <div class="progress-title"><span>만점 대비 달성률 · ${r.total} / ${q.maximum}점</span><strong>${r.percent}%</strong></div>
       ${bar(r.percent,'개인 점수 달성률')}
@@ -67,8 +67,8 @@ function ranking(q,sessions) {
 }
 
 function matrix(q,sessions) {
-  return `<section class="panel">
-    <h2>회차별 출석 현황</h2>
+  return `<details class="panel matrix">
+    <summary><h2>회차별 출석 현황</h2><span class="more">자세히 보기</span><span class="less">접기</span></summary>
     <p class="hint">각 칸은 획득 점수입니다. 옆으로 밀어 다른 주차를 확인하세요.</p>
     <div class="grid-scroll" tabindex="0" role="region" aria-label="회원별 출석 점수">
       <table><thead><tr><th scope="col">회원</th>${sessions.map((s,i)=>
@@ -77,7 +77,7 @@ function matrix(q,sessions) {
         ${r.history.map(s=>`<td title="${s.label}" aria-label="${s.label} ${s.points ?? ''}">${status(s)}</td>`).join('')}</tr>`).join('')}</tbody></table>
     </div>
     <div class="legend">${Object.entries(legend).map(([type,label])=>`<span class="${type}">${label}</span>`).join('')}</div>
-  </section>`;
+  </details>`;
 }
 
 function benefits(q) {
@@ -89,7 +89,7 @@ function benefits(q) {
       <b>${g.prize.toLocaleString('ko-KR')}원 상당</b>
       <span>달성 ${q.rows.filter(r=>r.grade===g).length}명</span>
     </article>`).join('')}</div>
-    <p class="foot">일반 · ${lowest.threshold}점 미만 · 상품 없음 · ${q.rows.filter(r=>!r.grade).length}명</p>
+    <p class="foot">일반 · ${lowest.threshold}점 미만 · ${q.rows.filter(r=>!r.grade).length}명</p>
     ${q.cancelled ? '<p class="hint">훈련 취소를 반영한 목표 점수입니다.</p>' : ''}
   </section>`;
 }

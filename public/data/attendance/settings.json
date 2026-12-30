@@ -7,12 +7,12 @@
     {"name":"SILVER", "target":90, "prize":5000, "icon":"🥈"}
   ],
   "scores": {
-    "ON_TIME":      {"label":"사전 참석 신청 + 정시 출석", "points":12, "type":"onTime"},
-    "LATE":         {"label":"사전 참석 신청 + 지각", "points":10, "type":"late"},
-    "WALK_IN":      {"label":"사전 신청 없이 정시 출석", "points":9, "type":"onTime"},
-    "WALK_IN_LATE": {"label":"사전 신청 없이 지각", "points":7, "type":"late"},
+    "ON_TIME":      {"label":"참석 투표 + 정시 출석", "points":12, "type":"onTime"},
+    "LATE":         {"label":"참석 투표 + 지각", "points":10, "type":"late"},
+    "WALK_IN":      {"label":"참석 투표 없이 정시 출석", "points":9, "type":"onTime"},
+    "WALK_IN_LATE": {"label":"참석 투표 없이 지각", "points":7, "type":"late"},
     "ABSENT":       {"label":"불참", "points":0, "type":"absent"},
-    "CANCELLED":    {"label":"사전 참석 후 개인 취소", "points":0, "type":"absent"},
-    "NO_SHOW":      {"label":"무단 불참", "points":-5, "type":"noShow"}
+    "CANCELLED":    {"label":"참석 투표 후 개인 취소", "points":0, "type":"absent"},
+    "NO_SHOW":      {"label":"참석 투표 후 무단 불참", "points":-5, "type":"noShow"}
   }
 }
