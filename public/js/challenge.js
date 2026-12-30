@@ -129,8 +129,15 @@ async function start() {
   select.value = currentQuarter(ids);
   select.disabled = false;
   select.onchange = displayQuarter;
-  el('scores').innerHTML = Object.values(settings.scores).map(s=>
-    `<tr><td>${s.label}</td><td>${status(s)}점</td></tr>`).join('');
+  const {scores} = settings;
+  const baseFor = {ON_TIME:scores.LATE.points, WALK_IN:scores.WALK_IN_LATE.points};
+  el('scores').innerHTML = Object.entries(scores).map(([code,s]) => {
+    const base = baseFor[code] ?? s.points;
+    const extra = s.points - base;
+    return `<tr><td>${escape(s.label)}</td><td>${base}점</td>
+      <td>${extra ? `<strong class="bonus">${points(extra)}점</strong>` : '—'}</td>
+      <td><b>${s.points}점</b></td></tr>`;
+  }).join('');
   el('scoring').hidden = false;
   el('formula').textContent = '조정 목표는 기본 목표 점수 × 유효 훈련 횟수 ÷ '+settings.baseSessions+'를 반올림한 값입니다.';
   await displayQuarter();

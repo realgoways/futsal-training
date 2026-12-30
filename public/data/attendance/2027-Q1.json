@@ -131,18 +131,18 @@
     },
     {
       "date": "2027-03-07",
-      "status": "SCHEDULED",
+      "status": "COMPLETED",
       "records": {
-        "m01": null,
-        "m02": null,
-        "m03": null,
-        "m04": null,
-        "m05": null,
-        "m06": null,
-        "m07": null,
-        "m08": null,
-        "m09": null,
-        "m10": null
+        "m01": "LATE",
+        "m02": "LATE",
+        "m03": "ON_TIME",
+        "m04": "WALK_IN_LATE",
+        "m05": "CANCELLED",
+        "m06": "ABSENT",
+        "m07": "ABSENT",
+        "m08": "ON_TIME",
+        "m09": "ON_TIME",
+        "m10": "ON_TIME"
       }
     },
     {

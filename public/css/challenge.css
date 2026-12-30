@@ -77,6 +77,12 @@ progress::-moz-progress-bar{background:#008457;border-radius:9px}
 .DIAMOND{background:#e1f5fa;color:#06607a}
 .GOLD{background:#fff3ce;color:#875000}
 .SILVER{background:#edf0f6;color:#43516b}
+.bonus{color:#006445;background:#def7ec;padding:4px 8px;border-radius:7px}
+#scoring tr>:not(:first-child){white-space:nowrap}
+@media(max-width:420px){
+  #scoring table{font-size:12px}
+  #scoring th,#scoring td{padding:10px 3px}
+}
 #scoring th:first-child,#scoring td:first-child{text-align:left;padding-left:10px}
 #scoring th:last-child,#scoring td:last-child{text-align:right;padding-right:10px}
 .rules summary{display:flex;gap:18px;align-items:center;font-weight:650;padding:15px 0}

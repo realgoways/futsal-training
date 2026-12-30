@@ -54,19 +54,19 @@ const defaults = {
       {
         "name": "DIAMOND",
         "target": 130,
-        "prize": 20000,
+        "prize": 30000,
         "icon": "💎"
       },
       {
         "name": "GOLD",
         "target": 110,
-        "prize": 10000,
+        "prize": 20000,
         "icon": "🥇"
       },
       {
         "name": "SILVER",
         "target": 90,
-        "prize": 5000,
+        "prize": 10000,
         "icon": "🥈"
       }
     ],

@@ -21,7 +21,13 @@ test('분기 선택은 한국 시간 기준이며 시작 전과 종료 후도 �
   assert.equal(currentQuarter(q,new Date('2028-01-01')),'2027-Q4');
 });
 test('가상 기록은 8회 진행, 공동 2위, 미진행 4회',()=>{
-  const q=calculate(settings,members,sessions);
+  const roster=Array.from({length:10},(_,i)=>({id:'test'+i}));
+  const rounds=series(Array(8).fill('ON_TIME')).map((session,i)=>({
+    ...session, records:Object.fromEntries(roster.map(({id},j)=>[id,
+      j===0 || (j<=2 && i<7) ? 'ON_TIME' : j<=2 ? 'LATE' : 'NO_SHOW'
+    ]))
+  }));
+  const q=calculate(settings,roster,rounds);
   assert.deepEqual([q.completed,q.valid,q.progress,q.remaining,q.maximum],[8,12,67,4,144]);
   assert.deepEqual(q.rows.slice(0,4).map(r=>r.rank),[1,2,2,4]);
   assert.equal(q.rows.length,10);
@@ -77,4 +83,14 @@ test('미집계가 있으면 타이틀 보류, 최종 만점 동점은 모두 �
   for(const s of rounds)s.records.m02='ON_TIME';
   const q=calculate(settings,pair,rounds);
   assert(q.rows.every(r=>r.rank===1 && r.perfect && r.winner));
+});
+
+test('1분기 출석부의 완료 횟수와 회원별 점수가 입력 기록과 일치한다',()=>{
+  const completed=sessions.filter(s=>s.status==='COMPLETED');
+  const q=calculate(settings,members,sessions);
+  assert.equal(q.completed,completed.length);
+  for(const r of q.rows){
+    const expected=completed.reduce((sum,s)=>sum+(settings.scores[s.records?.[r.id]]?.points??0),0);
+    assert.equal(r.total,expected);
+  }
 });
