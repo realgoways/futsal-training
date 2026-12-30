@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; form-action 'none'; base-uri 'none'">
+<title>덕소WFC · 출석 입력</title>
+<link rel="stylesheet" href="editor.css">
+<script defer src="defaults.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<header><div class="wrap"><b>덕소WFC</b><span>운영자 전용 · 로컬</span></div></header>
+<main class="wrap">
+<h1>출석 입력</h1>
+<p>파일은 이 창에서만 처리합니다. 변경한 분기마다 JSON을 다운로드하세요.</p>
+<section>
+  <div class="row"><h2>출석 파일</h2>
+    <button id="open">JSON 불러오기</button><input type="file" multiple accept=".json" id="files" hidden>
+  </div>
+  <p>분기 파일(예: 2027-Q1.json)을 선택하세요. members.json과 settings.json도 함께 선택할 수 있습니다.</p>
+  <p id="sources"></p><div role="status" id="notice"></div>
+</section>
+<section>
+  <div class="fields">
+    <label>분기<select id="quarter"></select></label>
+    <label>훈련 날짜<select id="session"></select></label>
+    <label>훈련 상태<select id="status">
+      <option value="SCHEDULED">진행 예정</option>
+      <option value="COMPLETED">진행 완료</option>
+      <option value="CANCELLED">훈련 취소</option>
+    </select></label>
+  </div>
+  <div id="empty" hidden>이 분기의 기존 기록을 불러오거나 새 출석부를 만드세요.
+    <button id="create">빈 출석부 만들기</button>
+  </div>
+  <div id="options" hidden>
+    <div class="row">
+      <button id="toggleDate" aria-expanded="false" aria-controls="newDate">+ 훈련 날짜 추가</button>
+      <label class="check"><input type="checkbox" id="sample"> 가상 출석 예시로 표시</label>
+    </div>
+    <div id="newDate" hidden><input type="date" aria-label="새 훈련 날짜" id="date"><button id="add">추가</button></div>
+  </div>
+</section>
+<section id="sheet" hidden>
+  <div class="row"><h2>회원별 출석</h2><button id="all">전원 정시 출석</button></div>
+  <p id="info"></p>
+  <div id="counts" aria-live="polite"></div>
+  <div class="line labels"><span>회원</span><span>출석 상태</span><span>이번 회차</span><span>분기 누적</span></div>
+  <div id="rows"></div>
+</section>
+<footer>
+  <div><b id="filename"></b><small id="state"></small></div>
+  <button id="save">JSON 다운로드</button>
+</footer>
+<p>다운로드한 파일을 확인하고 public/data/attendance/ 안의 같은 분기 파일을 교체하세요. 원본은 자동으로 변경되지 않습니다.</p>
+</main>
+</body>
+</html>

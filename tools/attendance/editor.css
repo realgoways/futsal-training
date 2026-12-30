@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f7f6;color:#15251f;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;letter-spacing:-.03em;word-break:keep-all}
+.wrap{width:min(918px,100% - 32px);margin:auto}
+header{background:#073d31;color:white}
+header .wrap,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header .wrap{height:66px;font-size:20px}
+header span{color:#baff65;font-size:13px;font-weight:700}
+main{padding:24px 0 48px}
+h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:18px}
+p,small{color:#53665e;font-size:13px;margin-top:7px}
+section,footer{margin:16px 0;padding:22px;background:white;border:1px solid #dee5e1;border-radius:16px}
+button,select,input{background:white;border:1px solid #d7e2dc;border-radius:9px;padding:9px 12px;color:inherit;font:inherit;letter-spacing:inherit;min-width:0}
+button{font-weight:650;background:#edf7f1;color:#006445;cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+#save,#open{color:white;background:#008457;border-color:transparent}
+.fields{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px}
+label{font-weight:650;font-size:13px}
+select{width:100%;font-size:15px;font-weight:500}
+label select{margin-top:6px}
+.check{display:flex;align-items:center;gap:5px}
+input[type=checkbox]{accent-color:#008457;width:16px;height:16px}
+#options,#newDate,#empty{margin-top:16px}
+#empty button,#add{margin:8px}
+#notice:not(:empty){margin-top:12px;color:#8b5000}
+#counts{margin:16px 0;background:#edf7f1;border-radius:10px;padding:12px;font-weight:700;color:#006445}
+.line{display:grid;grid-template-columns:1fr 2.6fr .8fr 1fr;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #e3ebe7;text-align:right}
+.line>:nth-child(-n+2){text-align:left;overflow-wrap:anywhere}
+.labels{color:#53665e;font-size:13px}
+.line b:last-child{color:#00734e}
+.line small,footer small{display:block;margin-top:1px;font-weight:400}
+footer{position:sticky;bottom:8px;box-shadow:0 5px 20px #14332718;padding:14px 22px}
+@media(max-width:640px){
+section,footer{padding:15px}
+.fields{grid-template-columns:1fr 1.2fr}
+.fields label:last-child{grid-column:1/-1}
+select{padding:9px 4px;font-size:14px}
+.line{grid-template-columns:1fr auto auto;gap:7px 16px}
+.line select{grid-column:1/-1;grid-row:2}
+.line b:nth-child(3)::before{content:"회차 "}
+.line b:last-child::before{content:"누적 "}
+.labels{display:none}
+footer small{font-size:11px}
+}
