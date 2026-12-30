@@ -4,7 +4,7 @@ import { randomBytes, webcrypto } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { build } from './build.mjs';
 
-const source = ['session','admin','app'].map(name =>
+const source = ['session','admin','groups','app'].map(name =>
   readFileSync(new URL('./public/js/'+name+'.js',import.meta.url),'utf8')).join('\n');
 const key = randomBytes(32);
 const month = (date,isPublic) => ({
@@ -23,7 +23,7 @@ function page(bundle,search,hash='#2027-02/1') {
   const document={querySelector:s=>nodes[s]??=element(),createElement:element};
   const location={search,hash};
   runInNewContext(source,{document,location,window:{addEventListener(){},crypto:webcrypto},
-    crypto:webcrypto,atob,TextDecoder,TextEncoder,URL,URLSearchParams,publicMonths:bundle.visible,sealed:bundle.sealed});
+    crypto:webcrypto,atob,TextDecoder,TextEncoder,URL,URLSearchParams,extraDrills:bundle.extraDrills,publicMonths:bundle.visible,sealed:bundle.sealed});
   return {nodes,location};
 }
 const member=page(result,'');
@@ -74,3 +74,38 @@ assert.equal(protectedPage['#title'].textContent,'2027-02');
 assert.equal(protectedPage['#key'].value,'');
 assert.throws(()=>build(data,'   '));
 console.log('Password login tests passed');
+
+const fixtures=[month('2027-01',true),month('2027-02',false)];
+Object.assign(fixtures[0].weeks[0],{
+  basic:[{description:'기본 동작'},{description:'(2인 1조) 첫 연습'},{description:'3인1조 두 번째'}],
+  basicVideo:['https://example.org/skip','', 'https://example.org/third'],
+  advanced:[{description:'(교대, 5인 1조)'},{description:'12인 1조'}]
+});
+fixtures[1].weeks[0].ballMastery=[{description:'4인 1조 비공개 훈련'}];
+fixtures[1].weeks[0].ballMasteryVideo=['https://example.org/four'];
+fixtures[1].weeks[0].basic=[{description:'3인 1조  두 번째',point:'숨긴 포인트'},{description:'3인 1조 다른 설명'}];
+fixtures[1].weeks[0].basicVideo=['https://example.org/third','https://example.org/third'];
+const groupData=build(fixtures,key);
+assert(!JSON.stringify(groupData.extraDrills).includes('숨긴 포인트'));
+assert(!JSON.stringify(groupData.extraDrills).includes('2027-02'));
+const html=page(groupData,'').nodes['#group-drills'].innerHTML;
+assert.equal((html.match(/class="group-item"/g)||[]).length,4);
+assert.equal((html.match(/<details/g)||[]).length,4);
+assert.equal((html.match(/<article class="group-item"/g)||[]).length,4);
+assert.match(html,/example.org\/third/);
+assert.doesNotMatch(html,/example.org\/skip|2027-02|숨긴 포인트|<details[^>]* open/);
+assert(!html.split('첫 연습')[1].split('</article>')[0].includes('video-link'));
+assert.match(html,/인원별 훈련 모음/);
+assert.match(html,/비공개 훈련/);
+assert.match(html,/다른 설명/);
+assert.match(html,/\(교대\)/);
+assert.equal(html.match(/두 번째/g).length,1);
+assert.equal(html.match(/example.org\/third/g).length,1);
+assert.doesNotMatch(html,/\(2인 1조\)|3인1조/);
+const locked=page(groupData,'?admin').nodes;
+assert(!locked['#group-drills']);
+locked['#key'].value=key.toString('base64');
+await locked['#gate'].onsubmit({preventDefault(){}});
+assert.match(locked['#group-drills'].innerHTML,/비공개 훈련/);
+assert.match(locked['#group-drills'].innerHTML,/#2027-02\/1" class="private"/);
+console.log('Group drill tests passed');

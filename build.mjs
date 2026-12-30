@@ -1,3 +1,4 @@
+import collectDrills from './public/js/groups.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes, createCipheriv, pbkdf2Sync } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +31,7 @@ export function build(months, credential) {
   ]);
   return {
     visible,
+    extraDrills: collectDrills(drafts),
     sealed: {...derivation, iv: iv.toString('base64'), data: encrypted.toString('base64')}
   };
 }
@@ -44,10 +46,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     throw Error('관리자 비밀번호를 private/admin-password.txt에 입력하세요.');
   }
   const credential = password || Buffer.from(readFileSync(path('private/admin-key.txt'), 'utf8').trim(), 'base64');
-  const {visible, sealed} = build(months, credential);
+  const {visible, extraDrills, sealed} = build(months, credential);
   writeFileSync(path('public/data/program.js'),
     '// 자동 생성 파일입니다. private/program.json 수정 후 node build.mjs 실행\n' +
-    'const publicMonths = ' + JSON.stringify(visible,null,2) + ';\n');
+    'const publicMonths = ' + JSON.stringify(visible,null,2) + ';\n' +
+    'const extraDrills = ' + JSON.stringify(extraDrills,null,2) + ';\n');
   writeFileSync(output, 'const sealed = ' + JSON.stringify(sealed) + ';\n');
   console.log('공개 %d개월, 전체 %d개월', visible.length, months.length);
 }

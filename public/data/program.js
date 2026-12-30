@@ -319,7 +319,7 @@ const publicMonths = [
         ],
         "advanced": [
           {
-            "description": "(3인 1조)\n가운데 사람이 왼쪽 or 오른쪽으로 돌때 아웃사이드 컨트롤 활용하기",
+            "description": "(3인 1조) 가운데 사람이 왼쪽 or 오른쪽으로 돌때 아웃사이드 컨트롤 활용하기",
             "point": ""
           }
         ],
@@ -554,7 +554,7 @@ const publicMonths = [
             "point": ""
           },
           {
-            "description": "사각형으로 콘 세운 후 마주보기 > 콘 사이로 패스 주고받기\n상대가 볼 터치를 실패하거나 콘을 맞춘다면 내가 WIN!",
+            "description": "(2인 1조) 사각형으로 콘 세운 후 마주보기 > 콘 사이로 패스 주고받기\n상대가 볼 터치를 실패하거나 콘을 맞춘다면 내가 WIN!",
             "point": "초보자는 볼 컨트롤 후 이동하기! 중급자는 볼을 이동하면서 컨트롤까지! 상급자는 바디페인팅까지 추가하여 하기!"
           }
         ],
@@ -634,5 +634,42 @@ const publicMonths = [
         ]
       }
     ]
+  }
+];
+const extraDrills = [
+  {
+    "size": 2,
+    "text": "1. 사이드 피칭 후, 왼쪽 한번 오른쪽 한번 바디페인팅\n2. 바디페인팅 후 인사이드 패스 반복",
+    "video": "https://www.youtube.com/shorts/UoxihthCXfo"
+  },
+  {
+    "size": 2,
+    "text": "팀원끼리 팔짱을 낀 후 잔발로 콘 바깥으로 돌아서 가기\n반대편에 도착 후 조끼를 전달하고 반대 사람도 똑같이 진행",
+    "video": "https://www.youtube.com/shorts/4qv6vjQlBeI"
+  },
+  {
+    "size": 2,
+    "text": "술래잡기\n공을 가지고 각 콘에서 마주보고 시작하기\n술래는 공을 드리블하여 상대편을 잡으러 가고 상대편은 공을 드리블하여 도망가기",
+    "video": "https://www.youtube.com/shorts/jl_bDH0y2Mg"
+  },
+  {
+    "size": 2,
+    "text": "왼쪽, 오른쪽 한 번씩 인사이드 논스톱 패스\n인아웃 드리블로 마커 2개를 8자 드리블",
+    "video": "https://www.youtube.com/shorts/Bd893QEBjlg"
+  },
+  {
+    "size": 2,
+    "text": "패턴 훈련",
+    "video": "https://www.youtube.com/shorts/ZFzxC1jx8w4"
+  },
+  {
+    "size": 4,
+    "text": "1. 대각선 앞 팀원에게 패스 후 리턴 패스 받아 반대편 사람에게 패스\n2. 반대편에 패스 후 대각선 팀원과 자리 체인지 반복하기",
+    "video": "https://www.youtube.com/shorts/G78FnHTG64c"
+  },
+  {
+    "size": 4,
+    "text": "1. 사각형 자리 후 각 대각선 사람이 공을 가지고 시작\n2. 반대편 사람에게 패스 후 대각선 방향으로 움직이기",
+    "video": "https://www.youtube.com/shorts/Q7XFV87P9Xk"
   }
 ];

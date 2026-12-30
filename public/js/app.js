@@ -35,6 +35,43 @@ function videoLinks(value, name) {
   return `<span class="videos">${links.join('')}</span>`;
 }
 
+function renderGroupDrills() {
+  const groups = new Map();
+  const drills = collectDrills(months, adminMode);
+  if (!adminMode) drills.push(...extraDrills);
+  for (const {size, text, video, date, week} of drills) {
+    if (!groups.has(size)) groups.set(size, new Map());
+    const items = groups.get(size);
+    const key = videoUrl(video) || Symbol();
+    if (!items.has(key)) items.set(key, {video, descriptions:new Map(), sources:new Map()});
+    const item = items.get(key);
+    const normalized = text.replace(/\s+/g, ' ');
+    if (text && !item.descriptions.has(normalized)) item.descriptions.set(normalized,text);
+    if (date) {
+      const href = '#' + date + '/' + (week+1);
+      const privateMonth = months.find(m => m.date === date)?.isPublic !== true;
+      item.sources.set(href, `<a href="${href}" class="${privateMonth ? 'private' : ''}">${Number(date.slice(5))}월 ${week+1}주차</a>`);
+    }
+  }
+  function article({video, descriptions, sources}, size, index) {
+    const body = [...descriptions.values()].map(text => `<p>${escapeText(text)}</p>`).join('');
+    return `<article class="group-item">
+      <div class="group-content">
+        <div>${sources.size ? `<div class="group-sources">${[...sources.values()].join('')}</div>` : ''}${body}</div>
+        ${videoLinks(video, size+'인 1조 훈련 '+(index+1))}
+      </div>
+    </article>`;
+  }
+  const container = get('#group-drills');
+  container.hidden = !groups.size;
+  container.innerHTML = '<div class="heading"><h2>인원별 훈련 모음</h2></div>' +
+    [...groups].sort(([a],[b]) => a-b).map(([size,items]) =>
+      `<details class="group-size"><summary>${size}인 1조 <small>${items.size}개</small></summary>
+        ${[...items.values()].map((item,i) => article(item,size,i)).join('')}
+      </details>`
+    ).join('');
+}
+
 const calendar = get('#calendar');
 function showCalendar(year, currentDate) {
   get('#calendar-title').textContent = year + '년 월 선택';
@@ -116,6 +153,7 @@ function showSchedule(data) {
   get('main').hidden = !months.length;
   get('#empty').hidden = !!months.length;
   get('#admin-bar').hidden = !adminMode;
+  renderGroupDrills();
   if (!months.length) return;
   get('.brand').href = link(months[0],0);
   get('.brand').title = '첫 훈련 일정으로 이동';
