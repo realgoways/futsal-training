@@ -27,3 +27,28 @@ function validate(data) {
   }
 }
 if(typeof module !== 'undefined') module.exports={validate};
+
+// Keep the first matching drill in program order, including unpublished weeks.
+function trainingLibrary(months, target){
+  const keys=target==='ballMastery'?['ballMastery']:['basic','advanced'];
+  const entries=new Map();
+  for(const month of months){
+    month.weeks.forEach((week,index)=>{
+      for(const key of keys){
+        week[key+'Video'].forEach((value,i)=>{
+          const url=value.trim();
+          if(!/^https?:\/\//i.test(url) || !URL.canParse(url))return;
+          const drill=week[key][i];
+          const first=entries.get(url);
+          if(first && (first.hasDrill || !drill))return;
+          entries.set(url,{
+            url,description:drill?.description??'',point:drill?.point??'',hasDrill:!!drill,
+            date:month.date,week:index+1,title:week.title,key
+          });
+        });
+      }
+    });
+  }
+  return [...entries.values()];
+}
+if(typeof module !== 'undefined')module.exports.trainingLibrary=trainingLibrary;

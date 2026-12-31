@@ -145,6 +145,7 @@ function renderDrills(key) {
     const head=node('div','','row');
     head.append(node('b','훈련 '+(i+1)));
     const actions=node('div','','actions');
+    actions.append(button('기존 훈련 불러오기',()=>openLibrary(key,i),'browse'));
     for(const [label,direction] of [['↑',-1],['↓',1]]){
       const j=i+direction;
       const move=button(label,()=>{
@@ -317,3 +318,52 @@ async function startLocal(){
   };
 }
 if(local)startLocal();
+
+function openLibrary(key,index){
+  const entries=trainingLibrary(months,key);
+  const labels={ballMastery:'볼 마스터리·코디네이션',basic:'기본',advanced:'심화'};
+  const dialog=$('library'), search=$('searchDrills'), list=$('matches');
+  $('libraryTitle').textContent=key==='ballMastery'?labels.ballMastery:'기본 + 심화 훈련';
+  $('closeLibrary').onclick=()=>dialog.close();
+  function select(entry){
+    const drill=week()[key][index], links=week()[key+'Video'];
+    if((drill.description || drill.point || links[index]) &&
+       !confirm('훈련 '+(index+1)+'의 설명, 포인트와 영상을 선택한 내용으로 교체할까요?'))return;
+    drill.description=entry.description;
+    drill.point=entry.point;
+    while(links.length<=index)links.push('');
+    links[index]=entry.url;
+    dialog.close();
+    mark();
+    renderDrills(key);
+    $(key).querySelectorAll('.exercise')[index].querySelector('textarea').focus();
+  }
+  function draw(){
+    const query=search.value.trim().toLowerCase();
+    list.replaceChildren();
+    for(const entry of entries){
+      const source=monthLabel(entry.date)+' '+entry.week+'주차 · '+labels[entry.key]+' · '+entry.title;
+      if(![source,entry.description,entry.point,entry.url].join(' ').toLowerCase().includes(query))continue;
+      const card=node('article');
+      card.append(node('small',source),node('strong',entry.description||'설명 없는 영상'));
+      if(entry.point)card.append(node('p','포인트 · '+entry.point));
+      const row=node('div','','row');
+      const link=node('a','영상 보기 ↗');
+      link.href=entry.url;
+      link.title=entry.url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      row.append(link,button('선택',()=>select(entry)));
+      card.append(row);
+      list.append(card);
+    }
+    $('resultCount').textContent=list.childElementCount
+      ?list.childElementCount+'개 · '+labels[key]+' 훈련 '+(index+1)+'에 불러오기'
+      :query?'검색 결과가 없습니다.':'등록된 영상이 없습니다.';
+    list.scrollTop=0;
+  }
+  search.value='';
+  search.oninput=draw;
+  draw();
+  dialog.showModal();
+}

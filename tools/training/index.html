@@ -72,5 +72,11 @@
   <p id="manual">다운로드한 파일에는 비공개 일정도 들어 있습니다. 안전하게 보관하고, 반영할 때는 private/program.json을 교체한 뒤 <code>node build.mjs</code>를 실행하세요.</p>
   <p id="preview" hidden><a href="/public/" target="_blank" rel="noopener">회원 화면 보기</a> · <a href="/public/?admin" target="_blank" rel="noopener">관리자 화면 보기</a></p>
 </main>
+<dialog id="library" aria-labelledby="libraryTitle">
+  <div class="row"><h2 id="libraryTitle"></h2><button id="closeLibrary">닫기</button></div>
+  <input type="search" id="searchDrills" aria-label="기존 훈련 검색" placeholder="훈련명, 설명, 포인트, 영상 URL 검색" autofocus>
+  <p id="resultCount" role="status"></p>
+  <div id="matches"></div>
+</dialog>
 </body>
 </html>

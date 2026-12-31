@@ -168,7 +168,7 @@ const publicMonths = [
             "point": "최대한 빠르게"
           },
           {
-            "description": "볼 마스터리 4단계",
+            "description": "팬텀 드리블을 위한 볼 마스터리 4단계",
             "point": ""
           }
         ],
@@ -323,8 +323,8 @@ const publicMonths = [
         "title": "인사이드, 아웃사이드 컨트롤",
         "ballMastery": [
           {
-            "description": "투스텝 피칭 + 한 발 밸런스 점프 + 두 발 점프 + 사이드 스텝 (다양하게 섞어서)",
-            "point": ""
+            "description": "(2인 1조) 발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
+            "point": "쉬운것부터 시작해서 하나씩 확장하기"
           },
           {
             "description": "(2인 1조)\n1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스",
@@ -353,7 +353,7 @@ const publicMonths = [
         ],
         "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
         "ballMasteryVideo": [
-          "https://www.youtube.com/shorts/tZgOpGZHjWI",
+          "https://www.instagram.com/p/DgUmsZQzIDT/",
           "https://www.youtube.com/shorts/EdQbSnzmGPk",
           ""
         ],
@@ -523,12 +523,12 @@ const publicMonths = [
         "title": "인스텝 슈팅",
         "ballMastery": [
           {
-            "description": "1평 볼마스터리",
-            "point": "정확하게 먼저 하고 익숙해지면 스피드를 붙여서!"
+            "description": "발바닥 볼터치 왕복 (앞으로, 뒤로) - 롤링 드리블 (빠르게) - 체크백 + 롤링 - 인사이드 + 아웃사이드 (빠르게)",
+            "point": ""
           },
           {
-            "description": "볼마스터리 연계",
-            "point": "제자리에서 인사이드 터치 - 호각소리에 맞춰 왼쪽콘 돌기 - 다시 인사이드 터치 - 호각소리에 맞춰 오른쪽콘 돌기 - 다시 인사이드 터치 - 호각 소리에 맞춰 정면 지그재그 드리블"
+            "description": "인사이드로 U자 그리기 - 아웃사이드로 U자 그리기 - 콘을 두고 사각형 그리기",
+            "point": ""
           }
         ],
         "basic": [
@@ -557,8 +557,8 @@ const publicMonths = [
         ],
         "mission": "딱 한번이라도 발등뼈를 정확히 맞춰서 슈팅해보세요.",
         "ballMasteryVideo": [
-          "https://www.instagram.com/reels/DeJW0FnSzRQ/",
-          "https://www.instagram.com/reels/DfrTsKHuMFU/",
+          "https://www.instagram.com/p/DfzLwomvhjm/",
+          "https://www.youtube.com/shorts/nDtpLn0R1zk",
           ""
         ],
         "basicVideo": [
@@ -576,12 +576,12 @@ const publicMonths = [
         "title": "2:1 패스",
         "ballMastery": [
           {
-            "description": "발바닥 볼터치 왕복 (앞으로, 뒤로) - 롤링 드리블 (빠르게) - 체크백 + 롤링 - 인사이드 + 아웃사이드 (빠르게)",
-            "point": ""
+            "description": "1평 볼마스터리",
+            "point": "기본기를 탄탄하게!"
           },
           {
-            "description": "인사이드로 U자 그리기 - 아웃사이드로 U자 그리기 - 콘을 두고 사각형 그리기",
-            "point": ""
+            "description": "볼마스터리 연계",
+            "point": "제자리에서 인사이드 터치 - 호각소리에 맞춰 왼쪽콘 돌기 - 다시 인사이드 터치 - 호각소리에 맞춰 오른쪽콘 돌기 - 다시 인사이드 터치 - 호각 소리에 맞춰 정면 지그재그 드리블"
           }
         ],
         "basic": [
@@ -606,8 +606,8 @@ const publicMonths = [
         ],
         "mission": "동료와 수비 한 명을 상대할 때, 수비가 나에게 다가오면 동료에게 패스하고 빈 곳으로 뛰어가 다시 받아보세요.",
         "ballMasteryVideo": [
-          "https://www.instagram.com/p/DfzLwomvhjm/",
-          "https://www.youtube.com/shorts/nDtpLn0R1zk",
+          "https://www.instagram.com/reels/DeJW0FnSzRQ/",
+          "https://www.instagram.com/reels/DfrTsKHuMFU/",
           ""
         ],
         "basicVideo": [
@@ -695,8 +695,18 @@ const extraDrills = [
   },
   {
     "size": 2,
+    "text": "발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
+    "video": "https://www.instagram.com/p/DgUmsZQzIDT/"
+  },
+  {
+    "size": 2,
     "text": "패턴 훈련",
     "video": "https://www.youtube.com/shorts/ZFzxC1jx8w4"
+  },
+  {
+    "size": 2,
+    "text": "1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스",
+    "video": "https://www.youtube.com/shorts/EdQbSnzmGPk"
   },
   {
     "size": 4,
@@ -707,5 +717,10 @@ const extraDrills = [
     "size": 4,
     "text": "1. 사각형 자리 후 각 대각선 사람이 공을 가지고 시작\n2. 반대편 사람에게 패스 후 대각선 방향으로 움직이기",
     "video": "https://www.youtube.com/shorts/Q7XFV87P9Xk"
+  },
+  {
+    "size": 2,
+    "text": "발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
+    "video": "https://www.instagram.com/p/DgUmsZQzIDT/"
   }
 ];
