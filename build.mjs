@@ -36,9 +36,8 @@ export function build(months, credential) {
   };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+export function renderProgram(months) {
   const path = name => new URL(name, import.meta.url);
-  const months = JSON.parse(readFileSync(path('private/program.json'), 'utf8'));
   const passwordFile = path('private/admin-password.txt');
   const password = existsSync(passwordFile) ? readFileSync(passwordFile, 'utf8').trim() : '';
   const output = path('public/data/sealed.js');
@@ -47,10 +46,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const credential = password || Buffer.from(readFileSync(path('private/admin-key.txt'), 'utf8').trim(), 'base64');
   const {visible, extraDrills, sealed} = build(months, credential);
-  writeFileSync(path('public/data/program.js'),
+  const program =
     '// 자동 생성 파일입니다. private/program.json 수정 후 node build.mjs 실행\n' +
     'const publicMonths = ' + JSON.stringify(visible,null,2) + ';\n' +
-    'const extraDrills = ' + JSON.stringify(extraDrills,null,2) + ';\n');
-  writeFileSync(output, 'const sealed = ' + JSON.stringify(sealed) + ';\n');
+    'const extraDrills = ' + JSON.stringify(extraDrills,null,2) + ';\n';
+  return {program, encrypted:'const sealed = ' + JSON.stringify(sealed) + ';\n',visible};
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const path = name => new URL(name, import.meta.url);
+  const months = JSON.parse(readFileSync(path('private/program.json'), 'utf8'));
+  const {program, encrypted, visible} = renderProgram(months);
+  writeFileSync(path('public/data/program.js'),program);
+  writeFileSync(path('public/data/sealed.js'),encrypted);
   console.log('공개 %d개월, 전체 %d개월', visible.length, months.length);
 }

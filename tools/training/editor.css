@@ -1,0 +1,49 @@
+.actions,.end,#newMonth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.end{justify-content:flex-end;margin-top:12px}
+#newMonth{background:#f0f7f3;border-radius:12px;padding:15px;margin-top:14px;align-items:end}
+#newMonth p{width:100%;margin:0}
+label:not(.check){display:block;margin-top:14px}
+#newMonth label{margin:0;flex:1;min-width:155px}
+input:not([type=checkbox]),textarea{display:block;width:100%;background:white;border:1px solid #d7e2dc;border-radius:9px;padding:10px;margin-top:6px;color:#182b25;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+textarea{resize:vertical;min-height:64px}
+select{min-width:0}
+.pick,.copy{margin:16px 0 0}
+.pick select,.copy select{flex:1}
+.check,#minutes{border-radius:16px;color:#00734e;background:#e5f6ed;padding:6px 12px;font-size:13px;font-weight:700}
+.check:has(:not(:checked)) input:not(:checked)+span{color:#974100}
+.check:has(input:not(:checked)){background:#ffefd9}
+.warning{color:#8b5106}
+.danger{background:white;color:#a83230;border-color:#ecd5d3}
+#weeks{display:flex;gap:7px;margin-top:16px}
+#weeks button{flex:1;padding:9px 3px}
+#weeks button[aria-pressed=true]{background:#008457;color:white}
+#weeks small{display:block;font-size:12px;color:inherit;font-weight:500;margin:2px 0 0}
+.fixed{padding-block:14px}
+.duration{margin-left:7px;color:#00734e;font-size:14px}
+.exercise{border-top:1px solid #dfe8e3;margin-top:16px;padding-top:16px}
+.exercise b{color:#00734e}
+.exercise button{padding:5px 9px}
+.exercise button:disabled{opacity:.35}
+.videos{background:#f5f8f6;padding:12px;border-radius:12px;margin-top:16px}
+.video-row,.videos label{display:flex;align-items:center;gap:8px}
+.video-row{margin-top:8px}
+.videos label{flex:1;min-width:0;margin:0;white-space:nowrap}
+.video-row button{padding:9px 10px;white-space:nowrap;font-size:14px}
+.video-row button:disabled{opacity:.45;cursor:default}
+.videos input[type=url]{min-width:0;flex:1;margin:0;font-size:14px}
+.videos input:invalid{border-color:#bf452b}
+#source{overflow-wrap:anywhere}
+#summary{font-size:14px}
+@media(max-width:640px){
+  .copy select{flex-basis:100%}
+  .actions{width:100%}
+  .actions button{flex:1;font-size:13px;padding:10px 5px}
+  footer{gap:6px;bottom:3px}
+  footer>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .videos{padding:10px}
+  .videos label{gap:6px}
+  input:not([type=checkbox]),textarea,select{font-size:16px}
+  #weeks{gap:4px}
+  h2{font-size:17px}
+}
+#apply{background:#008457;color:white} #preview a{color:#00734e;font-weight:700} #notice{overflow-wrap:anywhere}

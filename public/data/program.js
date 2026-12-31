@@ -10,8 +10,12 @@ const publicMonths = [
         "title": "볼터치 기본기 및 스텝 기초",
         "ballMastery": [
           {
-            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
+            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백사이드스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
             "point": "최대한 빠르게"
+          },
+          {
+            "description": "토텝 - 볼롤 - 토텝+볼롤 - 인사이드 - 인사이드+아웃(원터치) - 발바닥+인사이드 - 발바닥+인스텝 - 인사이드+발바닥 - V자 드래그(인사이드) - V자 드래그(아웃사이드)",
+            "point": ""
           },
           {
             "description": "1. 아웃사이드로 볼 이동 밟아서 세우고 반대로 이동\n2. 아웃사이드로 볼 이동 반대발 인사이드로 세우고 반대로 이동\n3. 사이드 스텝 연속으로 진행하며 볼 멈추지 않고 드리블 이어가기",
@@ -41,8 +45,8 @@ const publicMonths = [
         "mission": "양발을 번갈아 쓰고 공을 발 가까이에 두세요.",
         "ballMasteryVideo": [
           "https://www.youtube.com/shorts/2see2I9pPAI",
-          "https://www.instagram.com/p/DfpIoEOoDmi/",
-          ""
+          "https://www.youtube.com/shorts/WjHRi7kYfMQ",
+          "https://www.instagram.com/p/DfpIoEOoDmi/"
         ],
         "basicVideo": [
           "https://www.instagram.com/reels/DReXLZEAQ4a/",
@@ -59,8 +63,12 @@ const publicMonths = [
         "title": "인아웃 드리블",
         "ballMastery": [
           {
-            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
+            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백사이드스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
             "point": "최대한 빠르게"
+          },
+          {
+            "description": "(2인 1조) 발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
+            "point": "쉬운것부터 시작해서 하나씩 확장하기"
           }
         ],
         "basic": [
@@ -86,7 +94,7 @@ const publicMonths = [
         "mission": "한 발의 안쪽과 바깥쪽을 이어서 써보세요.",
         "ballMasteryVideo": [
           "https://www.youtube.com/shorts/2see2I9pPAI",
-          "",
+          "https://www.instagram.com/p/DgUmsZQzIDT/",
           ""
         ],
         "basicVideo": [
@@ -105,6 +113,10 @@ const publicMonths = [
           {
             "description": "(2인 1조) 발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
             "point": "쉬운것부터 시작해서 하나씩 확장하기"
+          },
+          {
+            "description": "토텝 - 볼롤 - 토텝+볼롤 - 인사이드 - 인사이드+아웃(원터치) - 발바닥+인사이드 - 발바닥+인스텝 - 인사이드+발바닥 - V자 드래그(인사이드) - V자 드래그(아웃사이드)",
+            "point": ""
           }
         ],
         "basic": [
@@ -134,7 +146,7 @@ const publicMonths = [
         "mission": "앞이 막히면 공을 당겨 방향을 바꿔보세요.",
         "ballMasteryVideo": [
           "https://www.instagram.com/p/DgUmsZQzIDT/",
-          "",
+          "https://www.youtube.com/shorts/WjHRi7kYfMQ",
           ""
         ],
         "basicVideo": [
@@ -152,8 +164,12 @@ const publicMonths = [
         "title": "팬텀 드리블",
         "ballMastery": [
           {
-            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
+            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백사이드스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
             "point": "최대한 빠르게"
+          },
+          {
+            "description": "볼 마스터리 4단계",
+            "point": ""
           }
         ],
         "basic": [
@@ -183,7 +199,7 @@ const publicMonths = [
         "mission": "한 발로 끌고 다른 발로 밀어보세요.",
         "ballMasteryVideo": [
           "https://www.youtube.com/shorts/2see2I9pPAI",
-          "",
+          "https://www.youtube.com/shorts/GZTj1KxdxgM",
           ""
         ],
         "basicVideo": [
@@ -203,6 +219,10 @@ const publicMonths = [
           {
             "description": "(2인 1조) 발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
             "point": "쉬운것부터 시작해서 하나씩 확장하기"
+          },
+          {
+            "description": "토텝 - 볼롤 - 토텝+볼롤 - 인사이드 - 인사이드+아웃(원터치) - 발바닥+인사이드 - 발바닥+인스텝 - 인사이드+발바닥 - V자 드래그(인사이드) - V자 드래그(아웃사이드)",
+            "point": ""
           }
         ],
         "basic": [
@@ -228,7 +248,7 @@ const publicMonths = [
         "mission": "상대가 막은 쪽을 보고 배운 동작 하나로 빠져나가세요.",
         "ballMasteryVideo": [
           "https://www.instagram.com/p/DgUmsZQzIDT/",
-          "",
+          "https://www.youtube.com/shorts/WjHRi7kYfMQ",
           ""
         ],
         "basicVideo": [
@@ -256,6 +276,10 @@ const publicMonths = [
           {
             "description": "투스텝 피칭 + 한 발 밸런스 점프 + 두 발 점프 + 사이드 스텝 (다양하게 섞어서)",
             "point": ""
+          },
+          {
+            "description": "(2인 1조)\n1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스",
+            "point": ""
           }
         ],
         "basic": [
@@ -281,7 +305,7 @@ const publicMonths = [
         "mission": "공을 발바닥으로 옮겨 패스할 길을 만드세요.",
         "ballMasteryVideo": [
           "https://www.youtube.com/shorts/tZgOpGZHjWI",
-          "",
+          "https://www.youtube.com/shorts/EdQbSnzmGPk",
           ""
         ],
         "basicVideo": [
@@ -298,6 +322,10 @@ const publicMonths = [
       {
         "title": "인사이드, 아웃사이드 컨트롤",
         "ballMastery": [
+          {
+            "description": "투스텝 피칭 + 한 발 밸런스 점프 + 두 발 점프 + 사이드 스텝 (다양하게 섞어서)",
+            "point": ""
+          },
           {
             "description": "(2인 1조)\n1. 피칭 스텝 후 공중볼 패스\n2. 사이드 스텝 후 공중볼 패스",
             "point": ""
@@ -325,8 +353,8 @@ const publicMonths = [
         ],
         "mission": "첫 터치를 빈 공간 쪽으로 보내세요.",
         "ballMasteryVideo": [
+          "https://www.youtube.com/shorts/tZgOpGZHjWI",
           "https://www.youtube.com/shorts/EdQbSnzmGPk",
-          "",
           ""
         ],
         "basicVideo": [
@@ -343,6 +371,10 @@ const publicMonths = [
       {
         "title": "패스 & 무브",
         "ballMastery": [
+          {
+            "description": "사다리 코디네이션\n한발씩-두발점프-깽깽이점프(양쪽 한번씩)-사이드스텝-백사이드스텝-(옆으로서서)두발들어갔다나오기(반대쪽도)-(정면보고)한발들어갔다나오기(양쪽 한번씩)-(점프하면서)양발안쪽바깥쪽-(개별스텝)안쪽찍고바깥쪽찍기",
+            "point": ""
+          },
           {
             "description": "체력 향상 및 스텝\n1. 양발 점프 착지 후 곧바로 대쉬\n2. 뺵코스 후 점프 착지 후 대쉬 반복",
             "point": "점프 시 발목에 힘을 주고 빽코스는 잔발로!"
@@ -362,8 +394,8 @@ const publicMonths = [
         ],
         "mission": "받기 전에 어깨 너머를 확인하세요.",
         "ballMasteryVideo": [
+          "https://www.youtube.com/shorts/2see2I9pPAI",
           "https://www.youtube.com/shorts/Kx40NkcKjk4",
-          "",
           ""
         ],
         "basicVideo": [
@@ -381,7 +413,11 @@ const publicMonths = [
         "title": "로빙 패스 & 공중볼 컨트롤",
         "ballMastery": [
           {
-            "description": "애기들보다 잘할 수 있숴!",
+            "description": "(2인 1조) 발바닥 밀어주기-발바닥+인사이드패스-발바닥 롤링 후 패스-인아웃사이드 패스-인사이드 연속 터치",
+            "point": ""
+          },
+          {
+            "description": "애기들보다 잘할 수 있숴!\n좋아하는 스텝으로 콘 4개 지나서 - 제자리 잔발 - 호각에 맞춰 사이드 스텝 후 - 공 드리블해서 콘 돌아온 다음 멈춰놓고 들어오기",
             "point": ""
           }
         ],
@@ -411,8 +447,8 @@ const publicMonths = [
         ],
         "mission": "튀어 오는 공은 먼저 발 가까이 멈춰보세요.",
         "ballMasteryVideo": [
+          "https://www.instagram.com/p/DgUmsZQzIDT/",
           "https://www.youtube.com/shorts/GyO6wLtE-s4",
-          "",
           ""
         ],
         "basicVideo": [
@@ -564,7 +600,7 @@ const publicMonths = [
             "point": "자세를 낮춘 후 패스 강약 조절하며 발목 고정하기!\n사이드 스텝 시 중심을 낮춰 이동하면 더 좋음!!"
           },
           {
-            "description": "패스 & 컨트롤 향상 레크레이션(복식 패스민턴)\n 2인씩 짝을 짓고 양쪽에 마주 선다. 규칙은 한 사람은 공 터치, 다음 사람은 패스로 공격\n반대편 사람도 마찬가지로 진행",
+            "description": "(4인 1조)\n패스 & 컨트롤 향상 레크레이션(복식 패스민턴)\n 2인씩 짝을 짓고 양쪽에 마주 선다. 규칙은 한 사람은 공 터치, 다음 사람은 패스로 공격\n반대편 사람도 마찬가지로 진행",
             "point": ""
           }
         ],
@@ -589,8 +625,8 @@ const publicMonths = [
         "title": "다양한 상황 훈련",
         "ballMastery": [
           {
-            "description": "둥글게 둥글게",
-            "point": ""
+            "description": "둥글게 둥글게\n1. 사이드스텝 or 피칭 (자기가 하고 싶은걸로)\n2. 돌아서 점프\n3. 사각형으로 돌면서 반복",
+            "point": "스텝 시 빠르고 정확한 자세 유지! 연속 동작으로 집중력 유지"
           },
           {
             "description": "가볍게 로테이션 훈련",

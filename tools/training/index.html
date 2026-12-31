@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; form-action 'none'; base-uri 'none'">
+<title>덕소WFC · 훈련 프로그램 입력</title>
+<link rel="stylesheet" href="../attendance/editor.css">
+<link rel="stylesheet" href="editor.css">
+<script defer src="../../public/js/session.js"></script>
+<script defer src="schema.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<header><div class="wrap"><b>덕소WFC</b><span>운영자 전용 · 로컬</span></div></header>
+<main class="wrap">
+  <h1>훈련 프로그램 입력</h1>
+  <p id="intro">모든 월을 한 파일로 관리합니다. 원본은 직접 교체하기 전까지 변경되지 않습니다.</p>
+  <section>
+    <div class="row">
+      <h2 id="source">훈련 파일</h2>
+      <div class="actions">
+        <button id="open">JSON 불러오기</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="original" disabled>원본 백업 다운로드</button>
+      </div>
+    </div>
+    <p>기존 일정을 수정하려면 <b>private/program.json</b>을 선택하세요. 원본 백업은 불러온 시점의 파일입니다.</p>
+    <p id="notice" role="status"></p>
+  </section>
+  <section>
+    <div class="row">
+      <h2>월별 일정</h2>
+      <button id="toggle" aria-expanded="true" aria-controls="newMonth">월 추가</button>
+    </div>
+    <div id="newMonth">
+      <label>새 연월<input type="month" id="date" placeholder="2027-07" min="2000-01" max="9999-12"></label>
+      <button id="create">비공개로 추가</button>
+      <p>불러온 파일이 없으면 새 프로그램을 시작합니다. 해당 월의 모든 일요일이 자동 등록됩니다.</p>
+    </div>
+    <div id="monthly" hidden>
+      <div class="row pick"><select id="month" aria-label="편집할 월"></select>
+        <label class="check"><input type="checkbox" id="publish"><span id="visibility"></span></label>
+      </div>
+      <p class="warning">비공개 월도 ‘2인 1조’부터 ‘5인 1조’까지 표시한 설명과 해당 영상은 회원용 인원별 훈련 모음에 공개됩니다.</p>
+      <label>이달의 테마<input id="theme" placeholder="예: 드리블 트레이닝"></label>
+      <label>훈련 목표<textarea rows="2" id="goal"></textarea></label>
+      <div class="end"><button class="danger" id="removeMonth">선택한 월 삭제</button></div>
+    </div>
+  </section>
+  <div id="weekly" hidden>
+    <section>
+      <div class="row"><h2>주차별 훈련</h2><span id="minutes"></span></div>
+      <div id="weeks" role="group" aria-label="주차 선택"></div>
+      <label>훈련 제목<input id="title" placeholder="예: 인아웃 드리블"></label>
+      <div class="row copy">
+        <select id="from" aria-label="복사할 기존 훈련"></select>
+        <button id="copy">선택한 주차 가져오기</button>
+        <button class="danger" id="clear">이번 주 비우기</button>
+      </div>
+      <p>다른 주차를 가져오면 지금 편집 중인 주차의 제목, 훈련, 영상, 미션이 교체됩니다.</p>
+    </section>
+    <div id="sessions"></div>
+  </div>
+  <footer id="bottom" hidden>
+    <div><b id="summary"></b><small id="state" role="status"></small></div>
+    <div class="actions">
+      <button id="apply" hidden>저장 및 반영</button>
+      <button id="save">program.json 다운로드</button>
+    </div>
+  </footer>
+  <p id="manual">다운로드한 파일에는 비공개 일정도 들어 있습니다. 안전하게 보관하고, 반영할 때는 private/program.json을 교체한 뒤 <code>node build.mjs</code>를 실행하세요.</p>
+  <p id="preview" hidden><a href="/public/" target="_blank" rel="noopener">회원 화면 보기</a> · <a href="/public/?admin" target="_blank" rel="noopener">관리자 화면 보기</a></p>
+</main>
+</body>
+</html>
