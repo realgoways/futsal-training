@@ -22,7 +22,7 @@ function videoLinks(value, name) {
     const image=trainingMedia(url)?.image;
     const label = name + (image?' 참고 이미지':' 참고 영상') + number + ' (새 탭)';
     return `<a class="video-link${image?' image-link':''}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">
-    <svg viewBox="0 0 24 24" aria-hidden="true">${image ? '<rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9" r="2" fill="currentColor" stroke="none"/><path d="m3 18 6-5 3 2 4-5 6 7v2H3Z" fill="currentColor" stroke="none"/>' : '<rect x="1" y="4"  width="22" height="16" rx="5" fill="currentColor" stroke="none"/><path d="M10 8l6 4-6 4Z" fill="white" stroke="none"/>'}</svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true">${image ? '<rect x="1" y="4" width="22" height="16" rx="4" fill="currentColor" stroke="none"/><circle cx="7" cy="9" r="1.7" fill="white" stroke="none"/><path d="m4 17 5-5 3 3 4-6 5 8Z" fill="white" stroke="none"/>' : '<rect x="1" y="4"  width="22" height="16" rx="5" fill="currentColor" stroke="none"/><path d="M10 8l6 4-6 4Z" fill="white" stroke="none"/>'}</svg>
     ${number}</a>`;
   });
   return `<span class="videos">${links.join('')}</span>`;
