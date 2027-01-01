@@ -42,15 +42,55 @@ function bind(control,object,key){
     mark();
   };
 }
+const mediaForEditor=value=>trainingMedia(value,new URL('../../public/',document.baseURI));
+function mediaButtons(input){
+  input.type='text';
+  input.inputMode='url';
+  input.placeholder='영상 또는 이미지 링크';
+  const buttons=node('div','','media-actions');
+  const open=button('열기 ↗',()=>window.open(mediaForEditor(input.value).href,'_blank','noopener,noreferrer'));
+  open.type='button';
+  function update(){
+    const media=mediaForEditor(input.value);
+    open.disabled=!media;
+    open.textContent=media?(media.image?'이미지 ↗':'영상 ↗'):'열기 ↗';
+    input.setCustomValidity(input.value&&!media?'영상 또는 이미지 주소를 확인하세요.':'');
+  }
+  input.addEventListener('input',update);
+  update();
+  buttons.append(open);
+  if(local){
+    const file=node('input');
+    file.type='file';
+    file.hidden=true;
+    file.accept='image/png,image/jpeg,image/webp';
+    const choose=button('이미지 첨부',()=>file.click());
+    choose.type='button';
+    file.onchange=async()=>{
+      const image=file.files[0];
+      file.value='';
+      if(!image)return;
+      if(image.size>10*1024*1024)return alert('이미지는 10MB까지 가능합니다.');
+      if(!confirm('배포하면 비공개 일정의 이미지도 주소로 열 수 있습니다. 파일을 공개 폴더에 저장하고 이 칸의 링크를 교체할까요?'))return;
+      const main=document.querySelector('main');
+      main.inert=true;
+      try{
+        const response=await fetch('/api/image',{method:'POST',headers:{'X-Training-Editor':'1'},body:image});
+        const text=await response.text();
+        if(!response.ok)throw Error(text);
+        input.value=text;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }catch(error){alert(error.message);}
+      finally{main.inert=false;}
+    };
+    buttons.append(choose,file);
+  }
+  return buttons;
+}
 function field(parent,label,object,key,rows){
   const wrapper=node('label',label);
   const input=node(rows?'textarea':'input');
   if(rows)input.rows=rows;
-  else {
-    input.type='url';
-    input.placeholder='https://';
-    input.pattern='https?://.+';
-  }
   bind(input,object,key);
   wrapper.append(input);
   if(rows){
@@ -58,15 +98,7 @@ function field(parent,label,object,key,rows){
     return;
   }
   const row=node('div','','video-row');
-  const open=button('열기 ↗',()=>window.open(input.value,'_blank','noopener,noreferrer'));
-  open.setAttribute('aria-label',label+' 새 창에서 열기');
-  open.title='새 창에서 영상 열기';
-  function update(){
-    open.disabled=!input.value || !input.validity.valid;
-  }
-  input.addEventListener('input',update);
-  update();
-  row.append(wrapper,open);
+  row.append(wrapper,mediaButtons(input));
   parent.append(row);
 }
 function visibility(){
@@ -162,7 +194,7 @@ function renderDrills(key) {
       actions.append(move);
     }
     actions.append(button('삭제',()=>{
-      if(!confirm('훈련 '+(i+1)+'의 설명, 포인트와 같은 번호의 영상 링크를 삭제할까요?'))return;
+      if(!confirm('훈련 '+(i+1)+'의 설명, 포인트와 같은 번호의 자료 링크를 삭제할까요?'))return;
       drills.splice(i,1);
       links.splice(i,1);
       if(!drills.length)drills.push(emptyDrill());
@@ -177,9 +209,9 @@ function renderDrills(key) {
     box.append(item);
   });
   const videos=node('div','','videos');
-  videos.append(node('b','참고 영상'),node('p','훈련 번호와 영상 번호를 맞춰 주세요. 주차 화면에는 유효한 링크가 앞에서부터 최대 3개 표시됩니다.'));
+  videos.append(node('b','참고 영상 · 이미지'),node('p','훈련 번호와 자료 번호를 맞춰 주세요. 주차 화면에는 유효한 링크가 앞에서부터 최대 3개 표시됩니다.'));
   for(let i=0;i<Math.max(3,links.length,drills.length);i++){
-    field(videos,'영상 '+(i+1),links,i);
+    field(videos,'자료 '+(i+1),links,i);
   }
   box.append(videos);
 }
@@ -259,7 +291,7 @@ $('save').onclick=()=>{
   $('state').textContent='전체 파일 다운로드 요청 완료';
 };
 window.addEventListener('beforeunload',event=>{
-  if(!dirty)return;
+  if(!dirty && !warmupDirty)return;
   event.preventDefault();
   event.returnValue='';
 });
@@ -328,7 +360,7 @@ function openLibrary(key,index){
   function select(entry){
     const drill=week()[key][index], links=week()[key+'Video'];
     if((drill.description || drill.point || links[index]) &&
-       !confirm('훈련 '+(index+1)+'의 설명, 포인트와 영상을 선택한 내용으로 교체할까요?'))return;
+       !confirm('훈련 '+(index+1)+'의 설명, 포인트와 자료를 선택한 내용으로 교체할까요?'))return;
     drill.description=entry.description;
     drill.point=entry.point;
     while(links.length<=index)links.push('');
@@ -345,11 +377,12 @@ function openLibrary(key,index){
       const source=monthLabel(entry.date)+' '+entry.week+'주차 · '+labels[entry.key]+' · '+entry.title;
       if(![source,entry.description,entry.point,entry.url].join(' ').toLowerCase().includes(query))continue;
       const card=node('article');
-      card.append(node('small',source),node('strong',entry.description||'설명 없는 영상'));
+      card.append(node('small',source),node('strong',entry.description||'설명 없는 자료'));
       if(entry.point)card.append(node('p','포인트 · '+entry.point));
       const row=node('div','','row');
-      const link=node('a','영상 보기 ↗');
-      link.href=entry.url;
+      const media=mediaForEditor(entry.url);
+      const link=node('a',media.image?'이미지 보기 ↗':'영상 보기 ↗');
+      link.href=media.href;
       link.title=entry.url;
       link.target='_blank';
       link.rel='noopener noreferrer';
@@ -359,7 +392,7 @@ function openLibrary(key,index){
     }
     $('resultCount').textContent=list.childElementCount
       ?list.childElementCount+'개 · '+labels[key]+' 훈련 '+(index+1)+'에 불러오기'
-      :query?'검색 결과가 없습니다.':'등록된 영상이 없습니다.';
+      :query?'검색 결과가 없습니다.':'등록된 자료가 없습니다.';
     list.scrollTop=0;
   }
   search.value='';
@@ -367,3 +400,58 @@ function openLibrary(key,index){
   draw();
   dialog.showModal();
 }
+
+let warmupDirty=false;
+async function editWarmups(){
+  const form=$('warmupForm'), status=$('warmupState');
+  const headers={'X-Training-Editor':'1'};
+  $('warmupEditor').hidden=false;
+  try{
+    const response=await fetch('/api/warmups',{headers});
+    if(!response.ok)throw Error('웜업 모음을 불러오지 못했습니다. 로컬 서버를 확인하세요.');
+    let version=response.headers.get('X-Revision');
+    const items=await response.json();
+    const slots=Array.from({length:5},(_,i)=>{
+      const row=node('div','','warmupRow');
+      const title=node('input'), description=node('textarea'), url=node('input');
+      description.rows=2;
+      description.placeholder='웜업 설명 (선택)';
+      description.setAttribute('aria-label','웜업 설명 '+(i+1));
+      description.value=items[i]?.description??'';
+      title.placeholder='웜업 제목 '+(i+1);
+      url.type='url';
+      url.placeholder='https://';
+      title.setAttribute('aria-label',title.placeholder);
+      url.setAttribute('aria-label','자료 주소 '+(i+1));
+      title.value=items[i]?.title??'';
+      url.value=items[i]?.url??'';
+      row.append(title,description,url,mediaButtons(url));
+      $('warmupFields').append(row);
+      return {title,description,url};
+    });
+    form.oninput=()=>{
+      warmupDirty=true;
+      status.textContent='웜업 모음 저장이 필요합니다.';
+    };
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      form.inert=true;
+      try{
+        const items=warmupItems(slots.map(({title,description,url})=>({title:title.value,description:description.value,url:url.value})));
+        const result=await fetch('/api/warmups',{
+          method:'POST',headers:{...headers,'Content-Type':'application/json'},
+          body:JSON.stringify({items,revision:version})
+        });
+        if(!result.ok)throw Error(await result.text());
+        version=(await result.json()).revision;
+        warmupDirty=false;
+        status.textContent='웜업 자료 '+items.length+'개를 저장했습니다. 미리보기를 새로고침하세요.';
+      }catch(error){status.textContent=error.message;}
+      finally{form.inert=false;}
+    };
+  }catch(error){
+    form.querySelector('button').disabled=true;
+    status.textContent=error.message;
+  }
+}
+if(local)editWarmups();

@@ -30,6 +30,10 @@ const publicMonths = [
           {
             "description": "방향 전환 드리블 세션\n1. 아웃사이드 > 발바닥\n2. 인사이드 > 발바닥 잡아놓고 턴",
             "point": ""
+          },
+          {
+            "description": "양쪽(골대쪽)에 각각 콘 놓고, 좌우에는 드리블 구간 콘 2개씩 배치\nB, D 구역에 한명씩 먼저 가있고 나머지 사람들은 A, C 에 각각 대기\n\n양쪽(골대쪽) 선수들은 시작 시 공 패스하고 그 자리로 뛰어가서 채우기\n좌우에서 패스받은 선수는 전진 드리블 하고 구간 끝에서 골대쪽 선수에게 패스 > 그 다음 뛰어가서 자리 채우기\n위와 같이 로테이션 반복",
+            "point": ""
           }
         ],
         "advanced": [
@@ -51,7 +55,7 @@ const publicMonths = [
         "basicVideo": [
           "https://www.instagram.com/reels/DReXLZEAQ4a/",
           "https://www.instagram.com/reels/De8Y0fHPqlq/",
-          ""
+          "images/training/ef3b946d-c075-4f22-b700-74705cb32be9.png"
         ],
         "advancedVideo": [
           "https://www.instagram.com/p/DF9lD-DzKFn/",
@@ -692,6 +696,11 @@ const extraDrills = [
     "size": 2,
     "text": "왼쪽, 오른쪽 한 번씩 인사이드 논스톱 패스\n인아웃 드리블로 마커 2개를 8자 드리블",
     "video": "https://www.youtube.com/shorts/Bd893QEBjlg"
+  },
+  {
+    "size": 3,
+    "text": "한 사람은 마커 위에 놓인 공을 지키고, 나머지 두 사람은 해당 공을 발로 건드려야 한다.\n공을 지키는 사람은 뺏으려는 사람을 터치하거나 끝까지 공을 사수하면 승리",
+    "video": "https://www.youtube.com/shorts/Ebixmh5W8S4"
   },
   {
     "size": 2,

@@ -18,3 +18,20 @@ test('reuse the first drill per URL within each training category',()=>{
     assert.equal(weeks[0].basic[0].description,'pass');
   }
 });
+
+test('warm-ups accept up to five title and HTTP URL pairs and skip empty rows',()=>{
+  const item={title:'Warm-up',url:'https://example.org/watch'};
+  const five=Array(5).fill(item);
+  assert.deepEqual(schema.warmupItems(five),five);
+  assert.deepEqual(schema.warmupItems([{title:'',url:''},item]),[item]);
+  assert.throws(()=>schema.warmupItems([...five,item]));
+  assert.throws(()=>schema.warmupItems([{...item,url:'javascript:void(0)'}]));
+  assert.throws(()=>schema.warmupItems([{...item,title:' '}]));
+});
+
+test('warm-up descriptions preserve line breaks and remain optional',()=>{
+  const item={title:'Warm-up',url:'https://example.org/watch'};
+  const description='First\nSecond';
+  assert.deepEqual(schema.warmupItems([{...item,description},item]),[{...item,description},item]);
+  assert.throws(()=>schema.warmupItems([{title:'',description,url:''}]));
+});

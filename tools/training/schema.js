@@ -1,4 +1,5 @@
 'use strict';
+const resolveMedia=typeof module==='undefined'?trainingMedia:require('../../public/js/media.js');
 const fields = ['ballMastery','basic','advanced'];
 function sundays(date) {
   const [year,m] = date.split('-').map(Number);
@@ -37,7 +38,7 @@ function trainingLibrary(months, target){
       for(const key of keys){
         week[key+'Video'].forEach((value,i)=>{
           const url=value.trim();
-          if(!/^https?:\/\//i.test(url) || !URL.canParse(url))return;
+          if(!resolveMedia(url))return;
           const drill=week[key][i];
           const first=entries.get(url);
           if(first && (first.hasDrill || !drill))return;
@@ -52,3 +53,18 @@ function trainingLibrary(months, target){
   return [...entries.values()];
 }
 if(typeof module !== 'undefined')module.exports.trainingLibrary=trainingLibrary;
+
+function warmupItems(items){
+  if(!Array.isArray(items)||items.length>5)throw Error('웜업 영상은 최대 5개입니다.');
+  return items.map(({title,description="",url},i)=>{
+    if(typeof title!=='string'||typeof url!=='string')throw Error('제목과 자료 링크를 확인하세요.');
+    title=title.trim();
+    url=url.trim();
+    if(typeof description!=='string')throw Error('웜업 설명을 확인하세요.');
+    description=description.trim();
+    if(!title&&!description&&!url)return null;
+    if(!title||!resolveMedia(url))throw Error((i+1)+'번 제목과 자료 링크를 확인하세요.');
+    return description ? {title,description,url} : {title,url};
+  }).filter(Boolean);
+}
+if(typeof module!=='undefined')module.exports.warmupItems=warmupItems;

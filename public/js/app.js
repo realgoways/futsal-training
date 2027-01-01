@@ -11,15 +11,7 @@ function escapeText(text) {
 }
 
 function videoUrl(value) {
-  if (typeof value !== 'string' || !value.trim()) return '';
-  let url;
-  try {
-    url = new URL(value);
-  } catch {
-    return '';
-  }
-  if (!['https:', 'http:'].includes(url.protocol)) return '';
-  return url.href.replaceAll('&', '&amp;');
+  return trainingMedia(value,document.baseURI)?.href.replaceAll('&','&amp;') || '';
 }
 
 function videoLinks(value, name) {
@@ -27,12 +19,35 @@ function videoLinks(value, name) {
   if (!urls.length) return '';
   const links = urls.map((url, i) => {
     const number = urls.length > 1 ? i + 1 : '';
-    const label = name + ' 참고 영상' + number + ' (새 탭)';
-    return `<a class="video-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor" stroke="none"/><path d="M10 8l6 4-6 4Z" fill="white" stroke="none"/></svg>
+    const image=trainingMedia(url)?.image;
+    const label = name + (image?' 참고 이미지':' 참고 영상') + number + ' (새 탭)';
+    return `<a class="video-link${image?' image-link':''}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">${image ? '<rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9" r="2" fill="currentColor" stroke="none"/><path d="m3 18 6-5 3 2 4-5 6 7v2H3Z" fill="currentColor" stroke="none"/>' : '<rect x="1" y="4"  width="22" height="16" rx="5" fill="currentColor" stroke="none"/><path d="M10 8l6 4-6 4Z" fill="white" stroke="none"/>'}</svg>
     ${number}</a>`;
   });
   return `<span class="videos">${links.join('')}</span>`;
+}
+
+async function renderWarmups(){
+  const list=get('#warmup-list');
+  get('#warmups').hidden=false;
+  try {
+    const response=await fetch('data/warmups.json',{cache:'no-cache'});
+    if(!response.ok)throw Error('웜업 자료를 불러오지 못했습니다.');
+    const items=await response.json();
+    const rows=items.filter(item=>item?.title?.trim() && videoUrl(item.url)).slice(0,5);
+    if(!rows.length){
+      list.textContent='아직 등록된 웜업 자료가 없습니다.';
+      return;
+    }
+    list.innerHTML=rows.map(({title,description,url},i)=>
+      `<div class="group-content"><div class="warmup-text"><strong>${escapeText(title)}</strong>
+        ${description?.trim() ? `<p>${escapeText(description)}</p>` : ''}</div>${videoLinks(url,'웜업 '+(i+1))}</div>`
+    ).join('');
+  } catch(error) {
+    list.textContent='웜업 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    console.error(error);
+  }
 }
 
 function renderGroupDrills() {
@@ -155,6 +170,7 @@ function showSchedule(data) {
   get('#admin-bar').hidden = !adminMode;
   get('.page-tabs').hidden = !adminMode;
   renderGroupDrills();
+  renderWarmups();
   if (!months.length) return;
   get('.brand').href = link(months[0],0);
   get('.brand').title = '첫 훈련 일정으로 이동';

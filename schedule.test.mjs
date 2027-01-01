@@ -4,7 +4,7 @@ import { randomBytes, webcrypto } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { build } from './build.mjs';
 
-const source = ['session','admin','groups','app'].map(name =>
+const source = ['session','media','admin','groups','app'].map(name =>
   readFileSync(new URL('./public/js/'+name+'.js',import.meta.url),'utf8')).join('\n');
 const key = randomBytes(32);
 const month = (date,isPublic) => ({
@@ -22,7 +22,7 @@ function page(bundle,search,hash='#2027-02/1') {
     replaceChildren(){this.buttons=[]},append(b){(this.buttons ??= []).push(b)},querySelector(){return this}});
   const document={querySelector:s=>nodes[s]??=element(),createElement:element};
   const location={search,hash};
-  runInNewContext(source,{document,location,window:{addEventListener(){},crypto:webcrypto},
+  runInNewContext(source,{document,location,fetch:async()=>({ok:true,json:async()=>[]}),window:{addEventListener(){},crypto:webcrypto},
     crypto:webcrypto,atob,TextDecoder,TextEncoder,URL,URLSearchParams,extraDrills:bundle.extraDrills,publicMonths:bundle.visible,sealed:bundle.sealed});
   return {nodes,location};
 }
@@ -112,3 +112,9 @@ await locked['#gate'].onsubmit({preventDefault(){}});
 assert.match(locked['#group-drills'].innerHTML,/비공개 훈련/);
 assert.match(locked['#group-drills'].innerHTML,/#2027-02\/1" class="private"/);
 console.log('Group drill tests passed');
+
+const mediaWeek=month('2027-01',true);
+mediaWeek.weeks[0].basicVideo=['images/training/photo.png','https://example.org/watch','https://example.org/file.JPG?v=1'];
+const mediaHTML=page({...result,visible:[mediaWeek]},'','#2027-01/1').nodes['#list'].innerHTML;
+assert.equal(mediaHTML.match(/class="video-link image-link"/g)?.length,2);
+assert.equal(mediaHTML.match(/class="video-link"/g)?.length,1);

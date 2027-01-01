@@ -30,7 +30,7 @@ select{min-width:0}
 .videos label{flex:1;min-width:0;margin:0;white-space:nowrap}
 .video-row button{padding:9px 10px;white-space:nowrap;font-size:14px}
 .video-row button:disabled{opacity:.45;cursor:default}
-.videos input[type=url]{min-width:0;flex:1;margin:0;font-size:14px}
+.videos input[type=text]{min-width:0;flex:1;margin:0;font-size:14px}
 .videos input:invalid{border-color:#bf452b}
 #source{overflow-wrap:anywhere}
 #summary{font-size:14px}
@@ -60,3 +60,17 @@ select{min-width:0}
 #matches button{background:#008457;color:white;padding:8px 22px}
 .exercise .browse{flex:none;color:#006445}
 @media(max-width:640px){#library{padding:14px}.exercise .actions{gap:5px}}
+#warmupEditor{margin:16px 0;background:white;border:1px solid #dee5e1;border-radius:16px;padding:18px}
+#warmupEditor summary{cursor:pointer;font-weight:700;font-size:18px}
+.warmupRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:14px 0;padding-top:14px;border-top:1px solid #dee5e1}
+.warmupRow input:not([type=checkbox]){margin:0}
+.warmupRow input:first-child,.warmupRow textarea{grid-column:1/-1;margin:0}
+
+.media-actions{display:flex;gap:5px}
+.media-actions button{white-space:nowrap;font-size:13px}
+@media(max-width:640px){
+  .video-row{flex-wrap:wrap}
+  .video-row label{flex-basis:100%}
+  .media-actions{margin-left:auto;grid-column:1/-1}
+  .warmupRow input[type=text]{grid-column:1/-1}
+}
