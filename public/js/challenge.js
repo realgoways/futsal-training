@@ -87,9 +87,9 @@ function benefits(q) {
     <div class="grades">${q.grades.map(g=>`<article class="${g.name}">
       <h3>${g.icon} ${g.name}</h3><strong>${g.threshold}점 이상</strong>
       <b>${g.prize.toLocaleString('ko-KR')}원 상당</b>
-      <span>달성 ${q.rows.filter(r=>r.grade===g).length}명</span>
+      ${q.rows ? `<span>달성 ${q.rows.filter(r=>r.grade===g).length}명</span>` : ''}
     </article>`).join('')}</div>
-    <p class="foot">일반 · ${lowest.threshold}점 미만 · ${q.rows.filter(r=>!r.grade).length}명</p>
+    <p class="foot">일반 · ${lowest.threshold}점 미만${q.rows ? ` · ${q.rows.filter(r=>!r.grade).length}명` : ''}</p>
     ${q.cancelled ? '<p class="hint">훈련 취소를 반영한 목표 점수입니다.</p>' : ''}
   </section>`;
 }
@@ -122,13 +122,7 @@ async function displayQuarter() {
 }
 
 async function start() {
-  [settings,members] = await Promise.all([load('attendance/settings'),load('members')]);
-  const select = el('quarter');
-  const ids = [...settings.quarters].sort();
-  ids.forEach(id => select.add(new Option(id.replace('-Q','년 ')+'분기',id)));
-  select.value = currentQuarter(ids);
-  select.disabled = false;
-  select.onchange = displayQuarter;
+  settings = await load('attendance/settings');
   const {scores} = settings;
   const baseFor = {ON_TIME:scores.LATE.points, WALK_IN:scores.WALK_IN_LATE.points};
   el('scores').innerHTML = Object.entries(scores).map(([code,s]) => {
@@ -140,9 +134,23 @@ async function start() {
   }).join('');
   el('scoring').hidden = false;
   el('formula').textContent = '조정 목표는 기본 목표 점수 × 유효 훈련 횟수 ÷ '+settings.baseSessions+'를 반올림한 값입니다.';
+  if (settings.announcementOnly) {
+    const grades = settings.grades.map(g => ({...g, threshold:g.target}));
+    el('results').innerHTML = benefits({grades});
+    return;
+  }
+  el('quarterPanel').hidden = false;
+  members = await load('members');
+  const select = el('quarter');
+  const ids = [...settings.quarters].sort();
+  ids.forEach(id => select.add(new Option(id.replace('-Q','년 ')+'분기',id)));
+  select.value = currentQuarter(ids);
+  select.disabled = false;
+  select.onchange = displayQuarter;
   await displayQuarter();
 }
 start().catch(error=>{
+  el('quarterPanel').hidden = false;
   el('overview').textContent='데이터를 불러오지 못했습니다. 웹 서버를 통해 접속해 주세요.';
   console.error(error);
 });

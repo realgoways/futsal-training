@@ -135,6 +135,8 @@ GitHub Pages 배포 대상은 public 폴더입니다. 상단의 밴드 바로가
 
 `settings.json`의 `quarters`에 `YYYY-Q번호`를 추가하고 같은 이름의 JSON 파일을 만듭니다. 자료가 없으면 `{"sample":false,"sessions":[]}`로 둡니다. 시작 전에는 **분기 전체 예정일**을 미리 등록하고 각 회차를 `SCHEDULED`로 설정합니다. 미리 등록해야 진행 중에도 목표 점수가 일관됩니다. 분기별 점수는 독립적으로 계산합니다.
 
+`public/data/attendance/settings.json`에서 `announcementOnly`를 `true`로 설정하면 공지용 화면을 표시합니다. `false`로 바꾸면 분기 진행 현황, 출석 순위, 회차별 현황과 등급별 인원수가 다시 표시됩니다.
+
 등급별 `target`은 `baseSessions`회 기준이고 `prize`는 원 단위입니다. 목표 점수는 기본 목표 × (전체 예정 횟수 − 훈련 취소 횟수) ÷ 기준 횟수를 반올림합니다. 점수와 등급 설정은 기존 분기에도 적용됩니다.
 
 검증 명령은 `node --test attendance.test.mjs`와 `node schedule.test.mjs`입니다. Node.js 22.12 이상을 권장합니다.

@@ -32,7 +32,7 @@ test('가상 기록은 8회 진행, 공동 2위, 미진행 4회',()=>{
   assert.deepEqual(q.rows.slice(0,4).map(r=>r.rank),[1,2,2,4]);
   assert.equal(q.rows.length,10);
   assert.equal(q.rows[0].total,96);
-  assert.equal(q.rows[0].gap,14);
+  assert.equal(q.rows[0].gap,4);
   assert.equal(q.rows[0].history[8].type,'future');
   assert(!q.rows.some(r=>r.winner));
   assert.equal(q.rows.at(-1).percent,0);
@@ -44,7 +44,7 @@ test('7가지 상태와 미집계 구분, 결석은 무단 불참을 포함한�
   assert.equal(r.history[7].type,'pending');
 });
 test('기준 직전과 달성 시점, JSON의 점수 변경',()=>{
-  for(const [value,name,gap] of [[89,undefined,1],[90,'SILVER',20],[109,'SILVER',1],[110,'GOLD',20],[129,'GOLD',1],[130,'DIAMOND',0]]){
+  for(const [value,name,gap] of [[79,undefined,1],[80,'SILVER',10],[89,'SILVER',1],[90,'GOLD',10],[99,'GOLD',1],[100,'DIAMOND',0]]){
     const config=structuredClone(settings);
     config.scores.TEST={points:value,type:'onTime'};
     const r=calculate(config,one,series(['TEST'])).rows[0];
@@ -56,13 +56,13 @@ test('훈련 취소만 목표와 만점을 낮추며 개인 취소는 결석 처
   const rounds=series(['ON_TIME','CANCELLED','ON_TIME']);
   rounds[2].status='CANCELLED';
   const q=calculate(settings,one,rounds);
-  assert.deepEqual(q.grades.map(g=>g.threshold),[119,101,83]);
+  assert.deepEqual(q.grades.map(g=>g.threshold),[92,83,73]);
   assert.deepEqual([q.completed,q.remaining,q.maximum,q.rows[0].rate,q.rows[0].total],[2,9,132,50,12]);
   assert.equal(q.rows[0].history[2].type,'off');
 });
 test('회차 수 변경, 빈 분기 및 전 회차 취소',()=>{
   const q=calculate(settings,one,series([],8));
-  assert.deepEqual(q.grades.map(g=>g.threshold),[87,73,60]);
+  assert.deepEqual(q.grades.map(g=>g.threshold),[67,60,53]);
   for(const data of [[],series([],8).map(s=>({...s,status:'CANCELLED'}))]){
     const empty=calculate(settings,one,data);
     assert.equal(empty.progress,0);

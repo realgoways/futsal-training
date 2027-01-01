@@ -53,19 +53,19 @@ const defaults = {
     "grades": [
       {
         "name": "DIAMOND",
-        "target": 130,
+        "target": 100,
         "prize": 30000,
         "icon": "💎"
       },
       {
         "name": "GOLD",
-        "target": 110,
+        "target": 90,
         "prize": 20000,
         "icon": "🥇"
       },
       {
         "name": "SILVER",
-        "target": 90,
+        "target": 80,
         "prize": 10000,
         "icon": "🥈"
       }

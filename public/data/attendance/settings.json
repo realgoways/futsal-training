@@ -1,10 +1,11 @@
 {
+  "announcementOnly": true,
   "quarters": ["2027-Q1", "2027-Q2", "2027-Q3", "2027-Q4"],
   "baseSessions": 12,
   "grades": [
-    {"name":"DIAMOND", "target":130, "prize":30000, "icon":"💎"},
-    {"name":"GOLD", "target":110, "prize":20000, "icon":"🥇"},
-    {"name":"SILVER", "target":90, "prize":10000, "icon":"🥈"}
+    {"name":"DIAMOND", "target":100, "prize":30000, "icon":"💎"},
+    {"name":"GOLD", "target":90, "prize":20000, "icon":"🥇"},
+    {"name":"SILVER", "target":80, "prize":10000, "icon":"🥈"}
   ],
   "scores": {
     "ON_TIME":      {"label":"참석 투표 + 정시 출석", "points":12, "type":"onTime"},

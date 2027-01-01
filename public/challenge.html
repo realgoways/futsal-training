@@ -23,7 +23,7 @@
     <h1>덕소WFC 출석왕 챌린지</h1>
     <p>꾸준한 출석이 실력이다!<br>함께 운동하고, 출석 점수도 쌓고, 선물도 받아 가세요.</p>
   </section>
-  <section class="panel" aria-label="분기별 진행 현황">
+  <section class="panel" id="quarterPanel" aria-label="분기별 진행 현황" hidden>
     <div class="bar switcher">
       <select id="quarter" aria-label="분기 선택" disabled></select>
       <span id="sample" hidden>가상 출석 예시</span>
@@ -50,9 +50,6 @@
     <details><summary>비가 와서 훈련이 취소되면 어떻게 되나요?</summary>
       <p>우천 등으로 팀이 취소한 회차는 점수와 출석률에서 제외합니다. 예정 횟수에서 취소 횟수를 뺀 유효 횟수로 목표를 다시 계산합니다. 아직 열리지 않은 훈련은 그대로 포함합니다.</p>
       <p id="formula"></p>
-    </details>
-    <details><summary>개인 취소와 미집계는 어떻게 다른가요?</summary>
-      <p>참석에 투표한 뒤 개인 사정으로 취소하면 해당 훈련은 결석으로 집계합니다. 기록이 입력되지 않은 회차는 미집계로 표시하고 점수와 결석 횟수에 더하지 않습니다. 출석률은 실제 출석 횟수를 완료된 훈련 횟수로 나누므로 입력이 끝날 때까지 잠정 수치입니다.</p>
     </details>
   </section>
 </main>
