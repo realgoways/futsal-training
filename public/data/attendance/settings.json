@@ -7,13 +7,7 @@
     {"name":"GOLD", "target":90, "prize":20000, "icon":"🥇"},
     {"name":"SILVER", "target":80, "prize":10000, "icon":"🥈"}
   ],
-  "scores": {
-    "ON_TIME":      {"label":"참석 투표 + 정시 출석", "points":12, "type":"onTime"},
-    "LATE":         {"label":"참석 투표 + 지각", "points":10, "type":"late"},
-    "WALK_IN":      {"label":"참석 투표 없이 정시 출석", "points":9, "type":"onTime"},
-    "WALK_IN_LATE": {"label":"참석 투표 없이 지각", "points":7, "type":"late"},
-    "ABSENT":       {"label":"불참", "points":0, "type":"absent"},
-    "CANCELLED":    {"label":"참석 투표 후 개인 취소", "points":0, "type":"absent"},
-    "NO_SHOW":      {"label":"참석 투표 후 무단 불참", "points":-5, "type":"noShow"}
-  }
+  "startTime": "08:00",
+  "votePoints": 2,
+  "attendancePoints": {"ON_TIME":10, "LATE_30":8, "LATE_60":6, "LATE_61":4}
 }

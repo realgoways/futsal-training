@@ -33,11 +33,16 @@
   <div id="results"></div>
   <section class="panel" id="scoring" hidden>
     <h2>출석 점수 산정 기준</h2>
-    <p class="hint">매주 네이버 밴드의 참석 투표 결과와 실제 출석을 기준으로 집계합니다.</p>
-    <table>
-      <thead><tr><th>출석 상태</th><th>기본</th><th>정시 보너스</th><th>합계</th></tr></thead>
-      <tbody id="scores"></tbody>
-    </table>
+    <div class="check-in"><small>네이버 밴드 · 출석 방법</small>
+      <strong>운동장에 도착하면 운동 공지에<br>‘출석’ 댓글을 남겨주세요. 시간이 자동으로 기록돼요!</strong>
+    </div>
+    <p class="hint">최종 점수 = 투표 점수 + 출석 점수 · 회당 0~12점</p>
+    <h3>01 투표 점수</h3>
+    <table aria-label="투표 점수"><tbody id="votes"></tbody></table>
+    <p class="hint">참석과 불참 모두 투표에 참여하면 2점을 받아요. 참석 투표 후 미리 취소 연락을 해도 2점을 받아요.</p>
+    <h3>02 출석 점수</h3>
+    <table aria-label="출석 점수"><tbody id="scores"></tbody></table>
+    <p class="hint">운동 시작 시각이 달라지면 출석 구간도 함께 바뀝니다. 늦게 도착해도 댓글을 남겨주세요!</p>
   </section>
   <section class="panel rules">
     <h2>이벤트 유의사항</h2>

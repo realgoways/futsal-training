@@ -1,4 +1,4 @@
-import {calculate, currentQuarter, encouragement} from './attendance.js';
+import {minutes,calculate, currentQuarter, encouragement} from './attendance.js';
 
 const el = id => document.getElementById(id);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -8,8 +8,8 @@ const bar = (n,label) => `<progress value="${n}" max="100" aria-label="${label}"
 const gradeName = r => r.grade?.name ?? '일반';
 const badge = r => `<span class="badge ${gradeName(r)}">${gradeName(r)}</span>`;
 const points = value => value > 0 ? '+' + value : String(value);
-const legend = {onTime:'정시',late:'지각',absent:'불참·개인 취소',noShow:'참석 투표 후 무단 불참',future:'예정',pending:'미집계',off:'훈련 취소'};
-const status = s => `<span class="status ${s.type}">${s.points == null ? s.label : points(s.points)}</span>`;
+const legend = {onTime:'정시',late:'지각',absent:'불참·개인 취소',noShow:'참석 투표 후 무단 불참',future:'예정',review:'확인 필요',pending:'미집계',off:'훈련 취소'};
+const status = s => `<span class="status ${s.review?'review':s.type}">${s.review?'확인':s.points == null ? s.label : points(s.points)}</span>`;
 const load = async path => {
   const response = await fetch('data/'+path+'.json',{cache:'no-cache'});
   if (!response.ok) throw Error(path);
@@ -45,21 +45,23 @@ function memberCard(r,q,sessions) {
         <span>지각<b>${r.late}회</b></span><span>결석<b>${r.absent+r.noShow}회</b></span>
         <span>참석 투표 후 무단 불참<b>${r.noShow}회</b></span><span>출석률<b>${pct(r.rate)}</b></span>
       </div>
-      <div class="progress-title"><span>만점 대비 달성률 · ${r.total} / ${q.maximum}점</span><strong>${r.percent}%</strong></div>
+      <div class="progress-title"><span>${q.grades[0].name} 달성률 · ${r.total} / ${q.grades[0].threshold}점</span><strong>${r.percent}%</strong></div>
       ${bar(r.percent,'개인 점수 달성률')}
       <p class="message">${encouragement(r,q)}</p>
       <ol class="records">${r.history.map((s,i)=>`<li>
         <b>${i+1}주차</b> <small>${dateLabel(sessions[i].date)}</small>
-        <span>${s.label}</span><strong>${s.points == null ? '—' : points(s.points)+'점'}</strong>
+        <span>${s.label}${s.points==null?'':`<small>투표 ${s.votePoints}점 + 출석 ${s.attendancePoints}점</small>`}</span><strong>${s.points == null ? '—' : points(s.points)+'점'}</strong>
       </li>`).join('')}</ol>
     </div>
   </details>`;
 }
 
 function ranking(q,sessions) {
-  const ready = q.completed && q.rows.some(r=>r.pending < q.completed);
+  const review=q.rows.some(r=>r.history.some(s=>s.review));
+  const ready = review || q.completed && q.rows.some(r=>r.pending < q.completed);
   return `<section class="panel">
     <div class="bar"><h2>출석 순위</h2><span class="tag">${q.finished?'최종 순위':'누적 점수 기준'}</span></div>
+    ${review?'<p class="hint">확인이 필요한 회차는 점수 합산에서 보류됩니다. 순위와 등급은 잠정 결과입니다.</p>':''}
     ${ready ? `<p class="hint">닉네임을 누르면 주차별 점수와 출석 기록을 볼 수 있어요.</p>
       ${q.rows.map(r=>memberCard(r,q,sessions)).join('')}` :
       '<p class="hint">출석 기록이 집계되면 순위가 표시됩니다.</p>'}
@@ -123,15 +125,21 @@ async function displayQuarter() {
 
 async function start() {
   settings = await load('attendance/settings');
-  const {scores} = settings;
-  const baseFor = {ON_TIME:scores.LATE.points, WALK_IN:scores.WALK_IN_LATE.points};
-  el('scores').innerHTML = Object.entries(scores).map(([code,s]) => {
-    const base = baseFor[code] ?? s.points;
-    const extra = s.points - base;
-    return `<tr><td>${escape(s.label)}</td><td>${base}점</td>
-      <td>${extra ? `<strong class="bonus">${points(extra)}점</strong>` : '—'}</td>
-      <td><b>${s.points}점</b></td></tr>`;
-  }).join('');
+  const start=minutes(settings.startTime);
+  const clock=offset=>new Date((start+offset)*60000).toISOString().slice(11,16);
+  const table=rows=>rows.map(([label,n])=>
+    `<tr><td>${label}</td><td><b>${points(n)}점</b></td></tr>`).join('');
+  el('votes').innerHTML=table([
+    ['운동 공지에 참불 투표 시',settings.votePoints],
+    ['미투표 또는 참석 투표 후 무단 불참 시',0]
+  ]);
+  const scores=settings.attendancePoints;
+  el('scores').innerHTML=table([
+    [clock(0)+'까지',scores.ON_TIME],
+    [clock(1)+'~'+clock(30),scores.LATE_30],
+    [clock(31)+'~'+clock(60),scores.LATE_60],
+    [clock(61)+' 이후',scores.LATE_61],['불참',0]
+  ]);
   el('scoring').hidden = false;
   el('formula').textContent = '조정 목표는 기본 목표 점수 × 유효 훈련 횟수 ÷ '+settings.baseSessions+'를 반올림한 값입니다.';
   if (settings.announcementOnly) {

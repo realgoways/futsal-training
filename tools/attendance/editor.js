@@ -23,7 +23,7 @@ function validate(id,book,roster,config) {
         new Date(s.date).toISOString().slice(0,10)!==s.date) throw Error(id+'에 맞지 않는 날짜가 있습니다.');
     if (s.records!=null && (typeof s.records!=='object'||Array.isArray(s.records))) throw Error('records 형식을 확인하세요.');
     for (const code of Object.values(s.records||{})) {
-      if (code!=null && !Object.hasOwn(config.scores,code)) throw Error('알 수 없는 출석 상태가 있습니다.');
+      scoreRecord(config,code,s.startTime);
     }
   }
   calculate(config,roster,book.sessions);
@@ -77,6 +77,8 @@ function showSession() {
   lastDate.set(current(),s.date);
   const cancelled=s.status==='CANCELLED';
   $('all').disabled=cancelled;
+  $('startTime').value=s.startTime??settings.startTime;
+  $('startTime').disabled=cancelled;
   $('info').textContent=cancelled?'팀 훈련 취소로 집계에서 제외됩니다. 기존 기록은 보관됩니다.':
     s.status==='SCHEDULED'?'출석을 선택하면 이 훈련이 진행 완료로 바뀝니다. 전원 정시 출석은 참석 투표 기준입니다.':
     '전원 정시 출석은 참석 투표 기준입니다. 미집계는 점수와 결석에 포함되지 않습니다.';
@@ -88,25 +90,46 @@ function showSession() {
     row.className='line';
     const name=document.createElement('b');
     name.textContent=nickname;
-    const input=document.createElement('select');
-    input.setAttribute('aria-label',nickname+' 출석 상태');
-    input.add(new Option('미집계',''));
-    for(const [code,rule] of Object.entries(settings.scores)){
-      input.add(new Option(rule.label+' ('+points(rule.points)+')',code));
+    const controls=document.createElement('div');
+    controls.className='record-fields';
+    const record=normalizeRecord(s.records?.[id]);
+    function choice(label,options,value){
+      const select=document.createElement('select');
+      select.setAttribute('aria-label',nickname+' '+label);
+      for(const [code,text] of Object.entries(options))select.add(new Option(text,code));
+      select.value=value??'';
+      select.disabled=cancelled;
+      controls.append(select);
+      return select;
     }
-    input.value=s.records?.[id]??'';
-    input.disabled=cancelled;
-    input.onchange=()=>{
+    const vote=choice('투표',{'':'투표 확인 전',YES:'참석 투표',NO:'불참 투표',NONE:'미투표'},record.vote);
+    const state=choice('출석',{'':'미집계',TIME:'시각 입력',ON_TIME:'정시 출석',LATE_30:'1~30분 지각',
+      LATE_60:'31~60분 지각',LATE_61:'61분 이상 지각',ABSENT:'불참',CANCELLED:'사전 취소',NO_SHOW:'무단 불참',
+      ...(record.attendance==='LATE_UNKNOWN'?{LATE_UNKNOWN:'지각 시간 확인 필요'}:{})},record.attendance);
+    const time=document.createElement('input');
+    time.type='time';
+    time.setAttribute('aria-label',nickname+' 출석 시각');
+    time.value=record.time??'';
+    time.disabled=cancelled;
+    time.hidden=state.value!=='TIME';
+    controls.append(time);
+    function change(){
+      time.hidden=state.value!=='TIME';
       s.records??={};
-      s.records[id]=input.value||null;
+      const next={...record,vote:vote.value||null,attendance:state.value||null};
+      if(state.value==='TIME')next.time=time.value;
+      else delete next.time;
+      s.records[id]=vote.value||state.value?next:null;
       markChanged();
-      if(s.status==='SCHEDULED' && input.value){
+      if(s.status==='SCHEDULED' && state.value){
         s.status='COMPLETED';
-        showSession();
-        $('rows').children[members.findIndex(m=>m.id===id)].querySelector('select').focus();
-      } else preview();
-    };
-    row.append(name,input,document.createElement('b'),document.createElement('b'));
+        $('status').value=s.status;
+        $('info').textContent='진행 완료로 변경했습니다. 투표와 실제 출석을 모두 확인하세요.';
+      }
+      preview();
+    }
+    vote.onchange=state.onchange=time.oninput=change;
+    row.append(name,controls,document.createElement('b'),document.createElement('b'));
     return row;
   }));
   preview();
@@ -122,15 +145,27 @@ function preview() {
     const r=scores.get(id);
     const score=r.history[index];
     if(['onTime','late'].includes(score.type)) attended++;
-    if(score.type==='pending') pending++;
+    if(score.pending) pending++;
     const cells=$('rows').children[i].children;
-    cells[2].textContent=points(score.points);
+    cells[2].textContent=score.review?'확인 필요':points(score.points);
+    cells[2].title=score.label;
+    if(score.review||score.points!=null){
+      const detail=document.createElement('small');
+      detail.textContent=score.review?score.label:'투표 '+score.votePoints+' + 출석 '+score.attendancePoints;
+      cells[2].append(detail);
+    }
     cells[3].textContent=points(r.total);
     const grade=document.createElement('small');
     grade.textContent=r.grade?.name||'일반';
     cells[3].append(grade);
   });
-  $('counts').textContent='출석 '+attended+'명 · 미집계 '+pending+'명 · 분기 만점 '+q.maximum+'점';
+  const unresolved=[];
+  sessions.forEach((session,i)=>{
+    const n=q.rows.filter(r=>r.history[i].review).length;
+    if(n)unresolved.push(session.date+' ('+n+'명)');
+  });
+  $('review').textContent=unresolved.length?'확인 필요 · '+unresolved.join(', ')+' · 해당 회차의 개인 점수는 보류됩니다.':'';
+  $('counts').textContent='출석 '+attended+'명 · 미집계 및 확인 필요 '+pending+'명 · 분기 만점 '+q.maximum+'점';
 }
 
 $('open').onclick=()=>$('files').click();
@@ -151,8 +186,8 @@ $('files').onchange=async event=>{
     const roster=loaded.has('members')?loaded.get('members'):members;
     const config=loaded.has('settings')?loaded.get('settings'):settings;
     if(!Array.isArray(roster)||!roster.length||roster.some(m=>!m.nickname||!m.id||Object.hasOwn(Object.prototype,m.id)))throw Error('회원 ID와 닉네임을 확인하세요.');
-    if(!config?.scores?.ON_TIME||!config.grades?.length||!config.quarters?.length||!(config.baseSessions>0)||
-      Object.values(config.scores).some(s=>!Number.isFinite(s.points)))throw Error('점수 설정 파일을 확인하세요.');
+    if(!config?.attendancePoints||!config.grades?.length||!config.quarters?.length||!(config.baseSessions>0))
+      throw Error('최신 settings.json을 사용하세요.');
     const incoming=[...loaded].filter(([name])=>name.includes('-'));
     const merged=new Map([...books,...incoming]);
     calculate(config,roster,[]);
@@ -178,6 +213,13 @@ $('files').onchange=async event=>{
 };
 $('quarter').onchange=()=>showDates();
 $('session').onchange=showSession;
+$('startTime').onchange=()=>{
+  const s=selected();
+  if(!$('startTime').value){$('startTime').value=s.startTime??settings.startTime;return;}
+  s.startTime=$('startTime').value;
+  markChanged();
+  preview();
+};
 $('status').onchange=()=>{
   selected().status=$('status').value;
   markChanged();
@@ -193,7 +235,7 @@ $('all').onclick=()=>{
     !confirm(s.date+'의 기존 출석 상태를 전원 정시 출석으로 바꿀까요?'))return;
   s.status='COMPLETED';
   s.records??={};
-  for(const m of members)s.records[m.id]='ON_TIME';
+  for(const m of members)s.records[m.id]={vote:'YES',attendance:'ON_TIME'};
   markChanged();
   showSession();
 };

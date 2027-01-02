@@ -5,144 +5,504 @@
       "date": "2027-01-10",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "ON_TIME",
-        "m04": "ON_TIME",
-        "m05": "LATE",
-        "m06": "LATE",
-        "m07": "WALK_IN",
-        "m08": "CANCELLED",
-        "m09": "NO_SHOW",
-        "m10": "ABSENT"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m06": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m07": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m08": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        },
+        "m09": {
+          "vote": "YES",
+          "attendance": "NO_SHOW",
+          "legacy": "NO_SHOW"
+        },
+        "m10": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        }
       }
     },
     {
       "date": "2027-01-17",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "ON_TIME",
-        "m04": "ON_TIME",
-        "m05": "ON_TIME",
-        "m06": "ON_TIME",
-        "m07": "WALK_IN_LATE",
-        "m08": "ABSENT",
-        "m09": "WALK_IN",
-        "m10": "CANCELLED"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m06": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m07": {
+          "vote": null,
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "WALK_IN_LATE"
+        },
+        "m08": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        },
+        "m09": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m10": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        }
       }
     },
     {
       "date": "2027-01-24",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "LATE",
-        "m04": "WALK_IN",
-        "m05": "ON_TIME",
-        "m06": "WALK_IN",
-        "m07": "LATE",
-        "m08": "LATE",
-        "m09": "ABSENT",
-        "m10": "NO_SHOW"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m04": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m06": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m07": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m08": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m09": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        },
+        "m10": {
+          "vote": "YES",
+          "attendance": "NO_SHOW",
+          "legacy": "NO_SHOW"
+        }
       }
     },
     {
       "date": "2027-01-31",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "ON_TIME",
-        "m04": "ON_TIME",
-        "m05": "WALK_IN_LATE",
-        "m06": "ON_TIME",
-        "m07": "ABSENT",
-        "m08": "WALK_IN",
-        "m09": "CANCELLED",
-        "m10": "ABSENT"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m05": {
+          "vote": null,
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "WALK_IN_LATE"
+        },
+        "m06": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m07": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        },
+        "m08": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m09": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        },
+        "m10": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        }
       }
     },
     {
       "date": "2027-02-07",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "ON_TIME",
-        "m04": "ON_TIME",
-        "m05": "WALK_IN",
-        "m06": "CANCELLED",
-        "m07": "WALK_IN",
-        "m08": "ON_TIME",
-        "m09": "WALK_IN_LATE",
-        "m10": "CANCELLED"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m05": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m06": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        },
+        "m07": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m08": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m09": {
+          "vote": null,
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "WALK_IN_LATE"
+        },
+        "m10": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        }
       }
     },
     {
       "date": "2027-02-14",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "ON_TIME",
-        "m04": "WALK_IN",
-        "m05": "ON_TIME",
-        "m06": "ABSENT",
-        "m07": "CANCELLED",
-        "m08": "NO_SHOW",
-        "m09": "CANCELLED",
-        "m10": "NO_SHOW"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m06": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        },
+        "m07": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        },
+        "m08": {
+          "vote": "YES",
+          "attendance": "NO_SHOW",
+          "legacy": "NO_SHOW"
+        },
+        "m09": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        },
+        "m10": {
+          "vote": "YES",
+          "attendance": "NO_SHOW",
+          "legacy": "NO_SHOW"
+        }
       }
     },
     {
       "date": "2027-02-21",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "ON_TIME",
-        "m03": "ON_TIME",
-        "m04": "ON_TIME",
-        "m05": "LATE",
-        "m06": "ON_TIME",
-        "m07": "ON_TIME",
-        "m08": "ON_TIME",
-        "m09": "LATE",
-        "m10": "ABSENT"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m06": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m07": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m08": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m09": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m10": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        }
       }
     },
     {
       "date": "2027-02-28",
       "status": "COMPLETED",
       "records": {
-        "m01": "ON_TIME",
-        "m02": "LATE",
-        "m03": "ON_TIME",
-        "m04": "ON_TIME",
-        "m05": "ON_TIME",
-        "m06": "ON_TIME",
-        "m07": "LATE",
-        "m08": "WALK_IN",
-        "m09": "WALK_IN",
-        "m10": "CANCELLED"
+        "m01": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m06": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m07": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m08": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m09": {
+          "vote": null,
+          "attendance": "ON_TIME",
+          "legacy": "WALK_IN"
+        },
+        "m10": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        }
       }
     },
     {
       "date": "2027-03-07",
       "status": "COMPLETED",
       "records": {
-        "m01": "LATE",
-        "m02": "LATE",
-        "m03": "ON_TIME",
-        "m04": "WALK_IN_LATE",
-        "m05": "CANCELLED",
-        "m06": "ABSENT",
-        "m07": "ABSENT",
-        "m08": "ON_TIME",
-        "m09": "ON_TIME",
-        "m10": "ON_TIME"
+        "m01": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m02": {
+          "vote": "YES",
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "LATE"
+        },
+        "m03": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m04": {
+          "vote": null,
+          "attendance": "LATE_UNKNOWN",
+          "legacy": "WALK_IN_LATE"
+        },
+        "m05": {
+          "vote": "YES",
+          "attendance": "CANCELLED",
+          "legacy": "CANCELLED"
+        },
+        "m06": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        },
+        "m07": {
+          "vote": null,
+          "attendance": "ABSENT",
+          "legacy": "ABSENT"
+        },
+        "m08": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m09": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        },
+        "m10": {
+          "vote": "YES",
+          "attendance": "ON_TIME",
+          "legacy": "ON_TIME"
+        }
       }
     },
     {

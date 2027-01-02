@@ -43,3 +43,10 @@ select{padding:9px 4px;font-size:14px}
 .labels{display:none}
 footer small{font-size:11px}
 }
+.record-fields{display:flex;gap:6px;flex-wrap:wrap}
+.record-fields select{flex:1 1 110px;min-width:0}
+.record-fields input{max-width:100%}
+#review,.line b:nth-child(3):has(small){overflow-wrap:anywhere}
+#review{color:#995000}
+#sheet .line small{font-size:12px}
+@media(max-width:640px){.record-fields{grid-column:1/-1;grid-row:2}.line b:nth-child(3){max-width:120px}}

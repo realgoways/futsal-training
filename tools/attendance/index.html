@@ -44,9 +44,11 @@
 </section>
 <section id="sheet" hidden>
   <div class="row"><h2>회원별 출석</h2><button id="all">전원 정시 출석</button></div>
+  <label>운동 시작 시각 <input id="startTime" type="time" required></label>
+  <p id="review" role="status"></p>
   <p id="info"></p>
   <div id="counts" aria-live="polite"></div>
-  <div class="line labels"><span>회원</span><span>출석 상태</span><span>이번 회차</span><span>분기 누적</span></div>
+  <div class="line labels"><span>회원</span><span>참불 투표 · 실제 출석</span><span>이번 회차</span><span>분기 누적</span></div>
   <div id="rows"></div>
 </section>
 <footer>

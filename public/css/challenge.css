@@ -123,3 +123,10 @@ progress::-moz-progress-bar{background:#008457;border-radius:9px}
   .grades h3{font-size:18px}
   .grades strong{font-size:24px}
 }
+.check-in{background:#eaf8ef;border-left:4px solid #008457;padding:15px;border-radius:10px;margin-top:16px;color:#07543d;line-height:1.65}
+.check-in small,.records small{display:block}
+#scoring h3{font-size:16px;margin:22px 0 0;color:#006445}
+#scoring td:first-child{text-align:left}
+#scoring td:last-child{text-align:right;white-space:nowrap;color:#006445}
+#scoring table{font-size:14px}
+.review{color:#924700;background:#ffefd9}
